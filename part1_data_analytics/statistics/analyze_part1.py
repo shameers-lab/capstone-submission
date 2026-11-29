@@ -47,7 +47,11 @@ SQL_DIR = BASE / "sql"
 
 
 def load_data(csv_path: Path) -> pd.DataFrame:
-    df = pd.read_csv(csv_path)
+    df = pd.read_csv(
+        csv_path,
+        keep_default_na=False,
+        na_values=["", "NaN", "nan", "NA", "N/A", "NULL"],
+    )
     missing = EXPECTED_COLUMNS - set(df.columns)
     if missing:
         raise ValueError(f"CSV is missing required columns: {sorted(missing)}")
