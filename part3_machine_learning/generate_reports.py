@@ -597,6 +597,22 @@ def final_report_story(
             "models/demand_lime_explanation.json. A separate MLP explains the proxy classification task.",
             styles["Body"],
         ),
+        paragraph("Advanced AI technique: MLflow experiment tracking", styles["Heading1"]),
+        paragraph(
+            "Why selected: MLflow was chosen because the project compares several candidate models under an "
+            "evolving split design, and it links directly to the MLOps task by providing parameter, metric and "
+            "model-version records without a hosted service. How implemented: training logs each candidate's "
+            "parameters and validation metrics to a local SQLite-backed experiment, then registers the selected "
+            "proxy classifier and traffic regressor with their final test metrics; run IDs, parameters, metrics "
+            "and version numbers are exported to mlflow/tracking_summary.json. Value added: runs are traceable "
+            "and comparable, earlier split designs can be inspected beside the final chronological design, and "
+            "each registered version is tied to the code run that produced it. Limitations: the tracking store "
+            "is local, unshared and unbacked, and its file URIs embed machine paths, so only the portable "
+            "summary is committed. Tracking records results but does not validate a model, remove the "
+            "proxy-label leakage risk, or provide automated promotion, and serialized artifacts should be "
+            "loaded only from trusted sources.",
+            styles["Body"],
+        ),
         paragraph("Recommendations and MLOps simulation", styles["Heading1"]),
         paragraph(
             "The timing recommender ranks historically lower-traffic hourly windows separately for weekdays and "
@@ -653,6 +669,7 @@ def main() -> None:
     styles["Heading1"].leading = 16
     styles["Heading1"].spaceBefore = 8
     styles["Heading1"].spaceAfter = 4
+    styles["Heading1"].keepWithNext = 1
 
     rai_story = responsible_ai_story(metrics, styles)
     rai_path = PART3_DIR / "responsible_ai_report.pdf"

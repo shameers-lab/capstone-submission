@@ -80,6 +80,8 @@ An MLP regressor predicts traffic demand; its target scaling is fitted on traini
 
 ### Advanced technique: MLflow experiment tracking
 
+MLflow was chosen because the project compares several candidate models under an evolving split design, and it provides parameter, metric and model-version tracking for the MLOps task without a hosted service. Its value is traceable, comparable runs and registered model versions tied to the code run that produced them.
+
 MLflow records validation metrics and estimator parameters for candidates, and final test metrics for the selected registered proxy classifier and traffic regressor. Earlier runs with different split designs may remain in the local history; inspect each run's split parameters. The tracking database and artifacts are local to this checkout; they are not backed up or shared, and registry versions alone do not establish model validity.
 
 ### Recommendations, deployment, and monitoring
