@@ -19,6 +19,9 @@ this corridor, not route selection.
 The integrated report is available at
 [final_capstone_report.pdf](./final_capstone_report.pdf).
 
+A high-level project summary and links to the related files are available in
+[High-Level Project Summary.pdf](./High-Level%20Project%20Summary.pdf).
+
 ## Repository map
 
 ```text
@@ -49,18 +52,18 @@ part3_machine_learning/
 ├── monitoring/
 └── responsible_ai_report.pdf
 
+Metro_Interstate_Traffic_Volume.csv  # Unchanged source data
 final_capstone_report.pdf
 ```
 
 ## Data source and availability
 
-The source is the Metro Interstate Traffic Volume dataset attributed to the
-[UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume).
-It was accessed for this project on 2026-11-21. The unchanged raw CSV is **not
-included** in this repository. Before running the raw-data workflows, obtain the
-source data and place `Metro_Interstate_Traffic_Volume.csv` at the repository
-root. Check the source's current license and attribution terms before
-redistributing it.
+This project uses the Metro Interstate Traffic Volume CSV provided with the
+assignment. The unchanged source file, `Metro_Interstate_Traffic_Volume.csv`, is
+at the repository root. The dataset is by John Hogue, available from the
+[UCI Machine Learning Repository](https://doi.org/10.24432/C5X60B), and licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0); provide
+attribution when sharing or adapting it.
 
 The expected source schema has nine columns: `holiday`, `temp`, `rain_1h`,
 `snow_1h`, `clouds_all`, `weather_main`, `weather_description`, `date_time`,
@@ -73,12 +76,12 @@ and 27 engineered columns. Both processed Part 2 CSVs are outputs of that
 pipeline run.
 
 The raw source's literal `None` holiday value means no holiday, not missing
-data. Part 2 preserves this category, and the Power BI query standardizes blank
-holiday entries to `None`. The Part 2 pipeline also flagged and median-imputed
-the physically implausible 9,831.3 mm/hour rainfall value while retaining its
-observation. The raw CSV is not committed, so reproduce these outputs by
-placing the source file at the repository root and running the documented
-workflows. See the [Part 2 data notes](./part2_python/README.md) for details.
+data. Part 1 and Part 2 preserve this category, and the Power BI query
+standardizes blank holiday entries to `None`. The Part 2 pipeline also flagged
+and median-imputed the physically implausible 9,831.3 mm/hour rainfall value
+while retaining its observation. Run the documented workflows using the raw CSV
+at the repository root to reproduce these outputs. See the
+[Part 2 data notes](./part2_python/README.md) for details.
 
 ## Quick start
 
@@ -92,7 +95,7 @@ python -m pip install pandas numpy matplotlib
 python -m pip install -r part3_machine_learning/requirements.txt
 ```
 
-Place the raw CSV at the repository root before running Part 1 or Part 2.
+Use the raw CSV at the repository root when running Part 1 or Part 2.
 
 ### Part 1: analytics
 
@@ -148,12 +151,8 @@ Part 3 training and report commands consume the checked-in
 - Weather and congestion features overlap with the proxy-label definition,
   creating a residual validity and leakage risk. Part 3 documents this risk and
   includes a feature-ablation analysis.
-- The raw CSV is not included; obtain it and place it at the repository root to
-  regenerate Part 1 and Part 2. The checked-in Part 2 CSVs are from a verified
-  full-data pipeline run. The committed `pipeline.log` is a synthetic smoke-run
-  sample, not the log from that full-data run.
-- No accident records were provided; the Part 3 proxy warnings and limits are
-  detailed in its README and reports.
-
+- The checked-in Part 2 CSVs are from a verified full-data pipeline run. The
+  committed `pipeline.log` is a synthetic smoke-run sample, not the log from
+  that full-data run.
 For detailed definitions, methodology, outputs, and additional limitations,
 see the README in each part folder.
