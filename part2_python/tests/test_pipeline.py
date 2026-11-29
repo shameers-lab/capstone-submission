@@ -1,4 +1,6 @@
 import csv
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -30,6 +32,73 @@ def make_row(timestamp, temp, traffic_volume, weather='Clear'):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_cli_logs_arguments_and_invalid_input(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            cli_dir = root / 'part2_python' / 'cli_app'
+            cli_dir.mkdir(parents=True)
+            cli_path = cli_dir / 'traffic_cli.py'
+            shutil.copyfile(PART2_DIR / 'cli_app' / 'traffic_cli.py', cli_path)
+            data_path = root / 'source.csv'
+            row = make_row('2020-01-01 00:00:00', 280, 6000)
+            with data_path.open('w', newline='', encoding='utf-8') as file:
+                writer = csv.DictWriter(file, fieldnames=row.keys())
+                writer.writeheader()
+                writer.writerow(row)
+
+            commands = [
+                (['high-traffic', '--threshold', '5000'], 0, '6000'),
+                (['high-traffic', '--threshold', '-1'], 1, 'Threshold must be positive'),
+                (['high-traffic', '--threshold', 'invalid'], 2, 'invalid int value'),
+                (['lookup', '--timestamp', 'not-a-date'], 1, 'Invalid timestamp'),
+            ]
+            for arguments, exit_code, expected in commands:
+                with self.subTest(arguments=arguments):
+                    result = subprocess.run(
+                        [sys.executable, str(cli_path), '--data', str(data_path), *arguments],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, exit_code, result.stderr)
+                    self.assertIn(expected, result.stdout if exit_code == 0 else result.stderr)
+                    self.assertNotIn('Traceback', result.stderr)
+
+            equals_form = subprocess.run(
+                [sys.executable, str(cli_path), f'--data={data_path}', 'day-type'],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(equals_form.returncode, 0, equals_form.stderr)
+
+            abbreviated_data = subprocess.run(
+                [sys.executable, str(cli_path), '--dat', str(data_path), 'day-type'],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(abbreviated_data.returncode, 0, abbreviated_data.stderr)
+
+            misplaced_data = subprocess.run(
+                [sys.executable, str(cli_path), 'day-type', '--data', str(data_path)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(misplaced_data.returncode, 2, misplaced_data.stderr)
+            self.assertIn('unrecognized arguments', misplaced_data.stderr)
+            self.assertNotIn('Traceback', misplaced_data.stderr)
+
+            log = (root / 'part2_python' / 'pipeline.log').read_text(encoding='utf-8')
+            self.assertIn("'high-traffic', '--threshold', '5000'", log)
+            self.assertIn("'high-traffic', '--threshold', '-1'", log)
+            self.assertIn("'high-traffic', '--threshold', 'invalid'", log)
+            self.assertIn("'--data', 'source.csv'", log)
+            self.assertIn("'--data=source.csv'", log)
+            self.assertIn("'--dat', 'source.csv'", log)
+            self.assertNotIn(str(data_path), log)
+            self.assertIn('ERROR', log)
+            self.assertIn('Threshold must be positive', log)
+            self.assertIn('invalid int value', log)
+            self.assertIn('Invalid timestamp', log)
+
     def test_cli_load_data_preserves_no_holiday_category_and_blank_as_missing(self):
         source = 'holiday,date_time\nNone,2016-01-01 00:00:00\n,2016-01-01 01:00:00\n'
         with tempfile.TemporaryDirectory() as temp_dir:

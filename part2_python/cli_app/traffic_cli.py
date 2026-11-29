@@ -1,10 +1,21 @@
 import argparse
 import logging
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 logger = logging.getLogger(__name__)
+
+
+class LoggingArgumentParser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.print_usage(sys.stderr)
+        for original, safe in zip(sys.argv[1:], sanitized_arguments(sys.argv[1:])):
+            if original != safe:
+                message = message.replace(original, safe)
+        logger.error('Invalid CLI arguments: %s', message)
+        self.exit(2)
 
 
 def configure_logger() -> None:
@@ -83,10 +94,23 @@ def query_weather(df: pd.DataFrame, weather: str) -> pd.DataFrame:
     return matches
 
 
+def sanitized_arguments(arguments: list[str]) -> list[str]:
+    logged = arguments.copy()
+    for index, value in enumerate(logged):
+        option, separator, argument = value.partition('=')
+        if len(option) > 2 and '--data'.startswith(option):
+            if separator:
+                logged[index] = f'{option}={Path(argument).name}'
+            elif index + 1 < len(logged):
+                logged[index + 1] = Path(logged[index + 1]).name
+    return logged
+
+
 def main() -> None:
     configure_logger()
+    logger.info('CLI request invoked with arguments: %s', sanitized_arguments(sys.argv[1:]))
     root = Path(__file__).resolve().parents[2]
-    parser = argparse.ArgumentParser(description='Traffic analysis CLI for smart city capstone')
+    parser = LoggingArgumentParser(description='Traffic analysis CLI for smart city capstone')
     parser.add_argument('--data', default=str(root / 'Metro_Interstate_Traffic_Volume.csv'), help='Path to the source CSV file')
     subparsers = parser.add_subparsers(dest='command', required=True)
 

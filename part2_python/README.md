@@ -63,9 +63,10 @@ appends its messages to the same `pipeline.log`. The format includes timestamp,
 level, module, and message. DEBUG records contain intermediate diagnostics;
 INFO records mark milestones and output files; WARNING records identify
 recoverable changes with affected counts and reasons; fatal pipeline failures
-are logged at ERROR with traceback details. Machine-local paths are not written
-to the log. The committed log is a synthetic smoke-run sample; running the
-pipeline replaces it with the current run log.
+are logged at ERROR with traceback details. The CLI logs the command and its
+arguments at INFO level and invalid input at ERROR level. It records only the
+input filename, not its machine-local path. The committed log is a synthetic
+smoke-run sample; running the pipeline replaces it with the current run log.
 
 ## Run the CLI
 
@@ -93,8 +94,9 @@ python -m unittest discover -s part2_python/tests -v
 ```
 
 The tests cover required-column validation, duplicate removal and
-month-specific imputation, and a synthetic end-to-end pipeline run that checks
-the separate cleaned/features CSV outputs and generated figures.
+month-specific imputation, CLI logging and invalid input, and a synthetic
+end-to-end pipeline run that checks the separate cleaned/features CSV outputs
+and generated figures.
 
 ## Expected outputs
 
