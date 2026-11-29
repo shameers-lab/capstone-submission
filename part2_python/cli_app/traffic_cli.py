@@ -31,7 +31,11 @@ def load_data(data_path: Path) -> pd.DataFrame:
     if not data_path.exists():
         raise FileNotFoundError(f'Input dataset not found: {data_path.name}')
     try:
-        df = pd.read_csv(data_path)
+        df = pd.read_csv(
+            data_path,
+            keep_default_na=False,
+            na_values=['', 'NaN', 'nan', 'NA', 'N/A', 'NULL'],
+        )
     except pd.errors.EmptyDataError as exc:
         raise ValueError(f'Input dataset is empty: {data_path.name}') from exc
     except pd.errors.ParserError as exc:

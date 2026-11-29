@@ -11,6 +11,7 @@ PART2_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PART2_DIR))
 
 import pipeline
+from cli_app.traffic_cli import load_data as load_cli_data
 from pipeline import clean_dataset, load_dataset, run_pipeline
 
 
@@ -29,6 +30,16 @@ def make_row(timestamp, temp, traffic_volume, weather='Clear'):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_cli_load_data_preserves_no_holiday_category_and_blank_as_missing(self):
+        source = 'holiday,date_time\nNone,2016-01-01 00:00:00\n,2016-01-01 01:00:00\n'
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / 'traffic.csv'
+            path.write_text(source, encoding='utf-8')
+            loaded = load_cli_data(path)
+
+        self.assertEqual(loaded.loc[0, 'holiday'], 'None')
+        self.assertTrue(pd.isna(loaded.loc[1, 'holiday']))
+
     def test_main_configures_logging_before_running_pipeline(self):
         argv = [
             'pipeline.py',
