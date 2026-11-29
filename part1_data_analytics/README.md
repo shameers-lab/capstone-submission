@@ -13,11 +13,11 @@ Part 1 contains the Metro Interstate Traffic Volume data analysis, reproducible 
 - `powerbi/traffic_dashboard_data.csv` and `powerbi/Traffic_Power_Query.m` — prepared input and Power Query source.
 - `powerbi/dashboard_spec.md` and `powerbi/powerbi_build_steps.md` — visual definitions and build guidance.
 
-## Data provenance and availability
+## Data source and availability
 
-The source is the Metro Interstate Traffic Volume dataset: Hogue, J. (2019), UCI Machine Learning Repository, https://doi.org/10.24432/C5X60B. It was accessed on 2026-11-21 and is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0); provide attribution when sharing or adapting it. The raw CSV is not included in this checkout; the SQLite database and prepared Power BI CSV are present. The database contains 48,204 rows in the expected source schema plus five derived fields. The dataset spans 2012-10-02 through 2018-09-30; 2018 is partial.
+The source is the Metro Interstate Traffic Volume dataset: Hogue, J. (2019), UCI Machine Learning Repository, https://doi.org/10.24432/C5X60B. It was accessed on 2026-11-21 and is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0); provide attribution when sharing or adapting it. The unchanged raw CSV is at the repository root; the SQLite database and prepared Power BI CSV are also included. The database contains 48,204 rows in the expected source schema plus five derived fields. The dataset spans 2012-10-02 through 2018-09-30; 2018 is partial.
 
-To regenerate the analysis from a locally obtained source CSV, place the unchanged file at the repository root or pass its path explicitly. The script validates the nine expected source columns and writes reports, figures, SQL data, and dashboard data under this folder:
+To regenerate the analysis, use the unchanged source CSV at the repository root or pass its path explicitly. The script validates the nine expected source columns and writes reports, figures, SQL data, and dashboard data under this folder:
 
 ```powershell
 python -m pip install pandas numpy matplotlib
