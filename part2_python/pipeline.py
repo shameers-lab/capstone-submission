@@ -5,8 +5,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from feature_engineering import engineer_features
-from visualizations import create_all_visuals, display_path
+if __package__:
+    from .feature_engineering import engineer_features
+    from .visualizations import create_all_visuals, display_path
+else:
+    from feature_engineering import engineer_features
+    from visualizations import create_all_visuals, display_path
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +76,7 @@ def load_dataset(path: Path) -> pd.DataFrame:
     return df
 
 
-def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
+def clean_dataset(df: pd.DataFrame, impute: bool = True) -> pd.DataFrame:
     logger.info('Starting dataset cleaning. Before cleaning shape=%s', df.shape)
     df = df.copy()
 
@@ -235,6 +239,10 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
             trimmed_values = standardized_values
 
         df[col] = trimmed_values
+
+    if not impute:
+        logger.info('Cleaning complete without imputation. After cleaning shape=%s', df.shape)
+        return df
 
     for col in ['rain_1h', 'snow_1h', 'clouds_all']:
         missing_count = int(df[col].isna().sum())

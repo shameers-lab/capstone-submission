@@ -13,6 +13,7 @@ PART2_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PART2_DIR))
 
 import pipeline
+from feature_engineering import build_congestion_category
 from cli_app.traffic_cli import load_data as load_cli_data
 from pipeline import clean_dataset, load_dataset, run_pipeline
 
@@ -32,6 +33,37 @@ def make_row(timestamp, temp, traffic_volume, weather='Clear'):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_cli_defaults_to_processed_dataset(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            cli_dir = root / 'part2_python' / 'cli_app'
+            cli_dir.mkdir(parents=True)
+            cli_path = cli_dir / 'traffic_cli.py'
+            shutil.copyfile(PART2_DIR / 'cli_app' / 'traffic_cli.py', cli_path)
+            processed = root / 'part2_python' / 'data' / 'processed'
+            processed.mkdir(parents=True)
+            pd.DataFrame([make_row('2020-01-06 00:00:00', 280, 100)]).to_csv(
+                processed / 'traffic_cleaned.csv', index=False
+            )
+            pd.DataFrame([make_row('2020-01-06 00:00:00', 280, 9000)]).to_csv(
+                root / 'Metro_Interstate_Traffic_Volume.csv', index=False
+            )
+            result = subprocess.run(
+                [sys.executable, str(cli_path), 'day-type'], capture_output=True, text=True
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('100.0', result.stdout)
+            self.assertNotIn('9000', result.stdout)
+
+    def test_quartile_thresholds_are_debug_only(self):
+        with self.assertLogs('feature_engineering', level='INFO') as logs:
+            build_congestion_category(pd.DataFrame({'traffic_volume': [10, 20, 30, 40]}))
+        self.assertIn('Congestion category created', '\n'.join(logs.output))
+        self.assertNotIn('Q1=', '\n'.join(logs.output))
+        with self.assertLogs('feature_engineering', level='DEBUG') as logs:
+            build_congestion_category(pd.DataFrame({'traffic_volume': [10, 20, 30, 40]}))
+        self.assertIn('DEBUG:feature_engineering:Congestion quartile thresholds: Q1=', '\n'.join(logs.output))
+
     def test_cli_logs_arguments_and_invalid_input(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -86,6 +118,29 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('unrecognized arguments', misplaced_data.stderr)
             self.assertNotIn('Traceback', misplaced_data.stderr)
 
+            missing_columns = root / 'missing.csv'
+            missing_columns.write_text('year,total\n2017,123\n', encoding='utf-8')
+            missing_traffic = root / 'missing_traffic.csv'
+            missing_traffic.write_text('date_time\n2020-01-01 00:00:00\n', encoding='utf-8')
+            invalid_encoding = root / 'invalid_encoding.csv'
+            invalid_encoding.write_bytes(b'\xff')
+            invalid_data = [
+                (missing_columns, 'missing required columns: date_time'),
+                (missing_traffic, 'missing required columns: traffic_volume'),
+                (root, 'Input dataset is not a file'),
+                (invalid_encoding, 'Input dataset could not be parsed'),
+            ]
+            for path, expected in invalid_data:
+                with self.subTest(data_path=path):
+                    result = subprocess.run(
+                        [sys.executable, str(cli_path), '--data', str(path), 'day-type'],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(expected, result.stderr)
+                    self.assertNotIn('Traceback', result.stderr)
+
             log = (root / 'part2_python' / 'pipeline.log').read_text(encoding='utf-8')
             self.assertIn("'high-traffic', '--threshold', '5000'", log)
             self.assertIn("'high-traffic', '--threshold', '-1'", log)
@@ -98,6 +153,8 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('Threshold must be positive', log)
             self.assertIn('invalid int value', log)
             self.assertIn('Invalid timestamp', log)
+            for _, expected in invalid_data:
+                self.assertIn(expected, log)
 
     def test_cli_load_data_preserves_no_holiday_category_and_blank_as_missing(self):
         source = 'holiday,date_time\nNone,2016-01-01 00:00:00\n,2016-01-01 01:00:00\n'

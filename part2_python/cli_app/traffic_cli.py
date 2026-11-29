@@ -38,9 +38,11 @@ def configure_logger() -> None:
     logger_obj.addHandler(stream)
 
 
-def load_data(data_path: Path) -> pd.DataFrame:
+def load_data(data_path: Path, required_columns: set[str] | None = None) -> pd.DataFrame:
     if not data_path.exists():
         raise FileNotFoundError(f'Input dataset not found: {data_path.name}')
+    if not data_path.is_file():
+        raise ValueError(f'Input dataset is not a file: {data_path.name}')
     try:
         df = pd.read_csv(
             data_path,
@@ -49,10 +51,26 @@ def load_data(data_path: Path) -> pd.DataFrame:
         )
     except pd.errors.EmptyDataError as exc:
         raise ValueError(f'Input dataset is empty: {data_path.name}') from exc
-    except pd.errors.ParserError as exc:
+    except (pd.errors.ParserError, UnicodeError) as exc:
         raise ValueError(f'Input dataset could not be parsed: {data_path.name}') from exc
+    except OSError as exc:
+        raise ValueError(f'Input dataset could not be read: {data_path.name} ({exc.strerror or type(exc).__name__})') from exc
 
+    required = {'date_time'} | (required_columns or set())
+    missing = required - set(df.columns)
+    if missing:
+        raise ValueError(f'Input dataset is missing required columns: {", ".join(sorted(missing))}')
+    if df.empty:
+        raise ValueError(f'Input dataset has no records: {data_path.name}')
     df['date_time'] = pd.to_datetime(df['date_time'], errors='coerce')
+    if df['date_time'].isna().any():
+        raise ValueError(f'Input dataset contains invalid timestamps: {data_path.name}')
+    if 'traffic_volume' in required:
+        df['traffic_volume'] = pd.to_numeric(df['traffic_volume'], errors='raise')
+        if df['traffic_volume'].isna().any():
+            raise ValueError(f'Input dataset contains missing traffic volumes: {data_path.name}')
+    if 'weather_main' in required:
+        df['weather_main'] = df['weather_main'].astype('string')
     return df
 
 
@@ -111,7 +129,11 @@ def main() -> None:
     logger.info('CLI request invoked with arguments: %s', sanitized_arguments(sys.argv[1:]))
     root = Path(__file__).resolve().parents[2]
     parser = LoggingArgumentParser(description='Traffic analysis CLI for smart city capstone')
-    parser.add_argument('--data', default=str(root / 'Metro_Interstate_Traffic_Volume.csv'), help='Path to the source CSV file')
+    parser.add_argument(
+        '--data',
+        default=str(root / 'part2_python' / 'data' / 'processed' / 'traffic_cleaned.csv'),
+        help='Path to the processed traffic CSV file',
+    )
     subparsers = parser.add_subparsers(dest='command', required=True)
 
     lookup = subparsers.add_parser('lookup', help='Look up a timestamp in the dataset')
@@ -127,7 +149,13 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    df = load_data(Path(args.data))
+    command_columns = {
+        'lookup': set(),
+        'high-traffic': {'traffic_volume'},
+        'day-type': {'traffic_volume'},
+        'weather': {'weather_main'},
+    }
+    df = load_data(Path(args.data), command_columns[args.command])
 
     if args.command == 'lookup':
         result = query_timestamp(df, args.timestamp)

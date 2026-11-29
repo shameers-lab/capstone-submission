@@ -70,12 +70,13 @@ def build_congestion_category(df: pd.DataFrame) -> pd.DataFrame:
         labels=['Low', 'Medium', 'High', 'Severe'],
         include_lowest=True,
     ).astype(str)
-    logger.info(
-        'Congestion category created using quartile thresholds: Q1=%.4f, Q2=%.4f, Q3=%.4f.',
+    logger.debug(
+        'Congestion quartile thresholds: Q1=%.4f, Q2=%.4f, Q3=%.4f.',
         q1,
         q2,
         q3,
     )
+    logger.info('Congestion category created from traffic-volume quartiles.')
     return df
 
 

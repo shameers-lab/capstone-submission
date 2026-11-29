@@ -37,7 +37,7 @@ The figures are saved under `figures/`.
 
 Traffic varies considerably by hour, with higher averages during commute periods. The weekday/weekend comparison also shows a clear difference.
 
-In the verified weekday/weekend output, average traffic was 3,533.60 vehicles/hour on weekdays and 2,570.51 vehicles/hour on weekends. These are historical averages, not forecasts.
+In the cleaned dataset, average traffic was 3,533.29 vehicles/hour on weekdays and 2,570.70 vehicles/hour on weekends. These are historical averages, not forecasts.
 
 Average traffic also varies across recorded weather categories. The temperature scatter plot shows a weak overall relationship, so temperature alone does not explain the variation. These comparisons do not establish that weather caused the differences.
 
