@@ -473,7 +473,7 @@ def final_report_story(
             "support is the share of all observations containing both antecedent and high/severe congestion; "
             "confidence is the share of antecedent observations with high/severe congestion; lift compares that "
             "confidence with the overall high/severe congestion rate. The Power BI .pbix and prepared "
-            "query/data files are included, and the project owner manually validated the interactive dashboard.",
+            "query/data files are included for review in Power BI Desktop.",
             styles["Body"],
         ),
         paragraph("Part 1 dashboard evidence", styles["Heading1"]),
