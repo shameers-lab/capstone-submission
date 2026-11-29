@@ -241,9 +241,9 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
         paragraph(
             f"The modeling input is the committed Part 2 processed table ({fmt(metrics['dataset']['rows'])} rows; "
             f"{metrics['dataset']['date_start']} through {metrics['dataset']['date_end']}). "
-            "The original raw CSV was absent from the checkout; Part 3 therefore consumes the processed "
-            "artifact, whose Part 2 README records UCI Metro Interstate provenance and cleaning counts. "
-            "Raw-to-processed cleaning could not be independently rerun in this stage. The data describes "
+            "Part 3 consumes the processed artifact, whose Part 2 README records UCI Metro Interstate "
+            "source and cleaning counts. The unchanged raw CSV is at the repository root; "
+            "raw-to-processed cleaning is not rerun by Part 3. The data describes "
             "one corridor and historical hourly observations, not the full city, individual journeys, incidents, "
             "or a representative sample of all road users.",
             styles["Body"],
@@ -338,7 +338,7 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
                 "This is a research prototype for historical analysis and single-corridor timing advice. "
                 "Do not use the proxy score to trigger enforcement, emergency response, road closures, driver "
                 "alerts, or safety interventions. Before any operational consideration, obtain verified incident "
-                "labels with lawful provenance, conduct a privacy/legal review, establish data-quality and "
+                "labels from a lawful source, conduct a privacy/legal review, establish data-quality and "
                 "subgroup audit procedures, independently validate against a time-forward deployment sample, "
                 "calibrate thresholds with accountable transport and safety stakeholders, document a human "
                 "override and appeal path, and monitor failures with a rollback owner.",
@@ -502,10 +502,10 @@ def final_report_story(
         ),
         paragraph("Part 2 — pipeline and analytics", styles["Heading1"]),
         paragraph(
-            "Part 2 documents CSV validation, duplicate handling, month-specific numeric imputation, feature "
-            "engineering, and visual outputs. Its logged run reports 48,204 raw observations, 17 duplicate rows "
-            "removed, and 48,187 output rows. The raw source is not committed here, so those raw-input counts "
-            "are reported from the stored log/README and were not regenerated for this report. Engineered "
+            "Part 2 documents CSV validation, duplicate handling, monthly and dataset-wide median imputation, "
+            "feature engineering, and visual outputs. Its documented full-data run reports 48,204 raw "
+            "observations, 17 duplicate rows removed, and 48,187 output rows. The unchanged raw CSV is at "
+            "the repository root; the raw-input counts were not recalculated for this report. Engineered "
             "features include time cycles, weather indicators, scaled descriptive variables, and a quartile "
             "congestion category. Part 2 also includes four Matplotlib figures and CLI examples for timestamp, "
             "threshold, day-type, and weather queries. Its recorded weekday/weekend averages are "

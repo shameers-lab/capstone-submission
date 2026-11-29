@@ -2,7 +2,7 @@
 
 This folder completes the machine-learning stage for the Metro Interstate traffic corridor. All classification results concern an explicitly constructed congestion/weather **proxy label**, not observed accidents. Predictions are not real accident likelihood and must not drive real-world safety decisions.
 
-## Data input and provenance
+## Data input and source
 
 The default input is the tracked Part 2 output:
 
@@ -10,7 +10,7 @@ The default input is the tracked Part 2 output:
 part2_python/data/processed/traffic_features.csv
 ```
 
-The Part 2 README attributes the data to the UCI Metro Interstate Traffic Volume dataset and records its processing run. That processed file contains 48,187 rows and the expected source columns plus engineered fields. The original raw CSV is not present in the checkout, so Part 3 validates the processed-file schema and records that raw-to-clean processing could not be independently rerun. It does not substitute another dataset. The source schema used here includes holiday, temperature (Kelvin), precipitation, snow, cloud cover (0–100), weather category, timestamp, and traffic volume (vehicles/hour). The source license/redistribution terms are not included in this repository; verify them with UCI before redistributing source data.
+The Part 2 README attributes the data to the UCI Metro Interstate Traffic Volume dataset and records its processing run. That processed file contains 48,187 rows and the expected source columns plus engineered fields. The unchanged raw CSV is at the repository root. Part 3 validates the processed-file schema but does not rerun raw-to-clean processing; use the Part 2 pipeline to reproduce that stage. It does not substitute another dataset. The source schema used here includes holiday, temperature (Kelvin), precipitation, snow, cloud cover (0–100), weather category, timestamp, and traffic volume (vehicles/hour). The source is licensed under CC BY 4.0; see the citation below when sharing or adapting it.
 
 Part 3 independently rechecks physical measurement ranges without dropping observations: temperature must be 150–400 K, cloud cover 0–100, and hourly rain/snow 0–500 mm. The 500 mm/hour precipitation ceiling is intentionally broad. The prior tracked feature artifact contained one 9,831.3 mm rain value; Part 2 now flags and imputes it before feature generation while retaining the observation. Any out-of-range values that remain are set missing by Part 3, and supervised imputers are fitted on training data only. The current Part 3 processed input is revalidated against these same bounds.
 
@@ -100,4 +100,4 @@ mlflow ui --backend-store-uri "sqlite:///C:/absolute/path/to/nus-capstone-final/
 
 MLflow serializes trusted local scikit-learn artifacts with cloudpickle for compatibility in this environment. Only load artifacts from this project after verifying their source; serialized Python models can execute code when loaded.
 
-The input contains no accident labels, route alternatives, demographics, incidents, or real-time measurements. Model estimates are association-oriented and single-corridor only. No outputs should be used for safety-critical or enforcement decisions. Do not commit raw data, credentials, local caches, or a full virtual environment.
+The input contains no accident labels, route alternatives, demographics, incidents, or real-time measurements. Model estimates are association-oriented and single-corridor only. No outputs should be used for safety-critical or enforcement decisions. The source dataset is Hogue, J. (2019), *Metro Interstate Traffic Volume* [Dataset], UCI Machine Learning Repository, https://doi.org/10.24432/C5X60B; it is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Do not commit credentials, local caches, or a full virtual environment.

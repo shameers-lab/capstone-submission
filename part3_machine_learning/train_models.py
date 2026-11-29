@@ -630,7 +630,7 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
             "date_start": str(raw["date_time"].min()),
             "date_end": str(raw["date_time"].max()),
             "columns": int(raw.attrs["part3_source_column_count"]),
-            "provenance_note": "Processed Part 2 output; raw CSV was not present in the checkout.",
+            "provenance_note": "Processed Part 2 output; Part 3 training does not rerun raw-to-clean processing.",
             "part3_impossible_weather_values_set_missing": raw.attrs.get(
                 "part3_invalid_weather_counts", {}
             ),
