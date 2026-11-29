@@ -12,6 +12,7 @@ from lime.lime_tabular import LimeTabularExplainer
 from mlflow.tracking import MlflowClient
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
+from sklearn.compose import TransformedTargetRegressor
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import (
@@ -23,7 +24,7 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.neural_network import MLPClassifier
+from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -35,14 +36,16 @@ from .feature_utils import (
     MODEL_FEATURES,
     NUMERIC_FEATURES,
     add_model_features,
+    chronological_split,
     create_targets,
-    load_processed_data,
+    impute_weather_from_training,
+    load_raw_model_data,
 )
 
 logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PART3_DIR = Path(__file__).resolve().parent
-DEFAULT_DATA = PROJECT_ROOT / "part2_python" / "data" / "processed" / "traffic_features.csv"
+DEFAULT_DATA = PROJECT_ROOT / "Metro_Interstate_Traffic_Volume.csv"
 
 
 def configure_logging() -> None:
@@ -102,7 +105,7 @@ def log_candidate_run(
     with mlflow.start_run(run_name=f"{task}_{name}"):
         mlflow.log_param("algorithm", name)
         mlflow.log_param("task", task)
-        mlflow.log_param("validation", "chronological 80/20")
+        mlflow.log_param("validation", "chronological 60/20/20; validation selection")
         mlflow.log_params(
             {
                 f"estimator.{key}": str(value)[:500]
@@ -228,8 +231,8 @@ def fit_classifiers(
         ),
         "mlp_neural_network": MLPClassifier(
             hidden_layer_sizes=(32, 16),
-            max_iter=120,
-            early_stopping=True,
+            max_iter=300,
+            early_stopping=False,
             random_state=42,
         ),
     }
@@ -246,7 +249,7 @@ def fit_classifiers(
         fitted[name] = model
         metrics_by_model[name] = metrics
         log_candidate_run(name, metrics, "proxy_classification", estimator)
-        logger.info("%s holdout metrics: %s", name, metrics)
+        logger.info("%s validation metrics: %s", name, metrics)
     return fitted, metrics_by_model
 
 
@@ -278,6 +281,12 @@ def fit_regressors(
             n_jobs=-1,
             random_state=42,
         ),
+        "mlp_demand_regression": MLPRegressor(
+            hidden_layer_sizes=(32, 16),
+            max_iter=120,
+            early_stopping=False,
+            random_state=42,
+        ),
     }
     fitted: dict[str, object] = {}
     metrics_by_model: dict[str, dict[str, float]] = {}
@@ -285,6 +294,8 @@ def fit_regressors(
         model = Pipeline(
             [("preprocess", make_preprocessor(MODEL_FEATURES)), ("estimator", estimator)]
         )
+        if name == "mlp_demand_regression":
+            model = TransformedTargetRegressor(regressor=model, transformer=StandardScaler())
         logger.info("Fitting traffic-volume regression model: %s", name)
         model.fit(x_train[MODEL_FEATURES], y_train)
         predictions = model.predict(x_test[MODEL_FEATURES])
@@ -295,7 +306,7 @@ def fit_regressors(
         fitted[name] = model
         metrics_by_model[name] = metrics
         log_candidate_run(name, metrics, "traffic_regression", estimator)
-        logger.info("%s holdout metrics: %s", name, metrics)
+        logger.info("%s validation metrics: %s", name, metrics)
     return fitted, metrics_by_model
 
 
@@ -305,7 +316,7 @@ def group_error_metrics(
     x_test: pd.DataFrame,
     y_test: pd.Series,
     y_test_traffic: pd.Series,
-) -> dict[str, dict[str, dict[str, float]]]:
+) -> dict[str, dict[str, dict[str, float | int | None]]]:
     probabilities = classifier.predict_proba(x_test[MODEL_FEATURES])[:, 1]
     predictions = (probabilities >= 0.5).astype("int8")
     volume_predictions = regressor.predict(x_test[MODEL_FEATURES])
@@ -315,9 +326,9 @@ def group_error_metrics(
         bins=[-1, 5, 9, 15, 19, 23],
         labels=["Overnight", "AM peak", "Midday", "PM peak", "Evening"],
     ).astype(str)
-    results: dict[str, dict[str, dict[str, float]]] = {}
+    results: dict[str, dict[str, dict[str, float | int | None]]] = {}
     for column in ["day_type", "time_band", "weather_main"]:
-        groups: dict[str, dict[str, float]] = {}
+        groups: dict[str, dict[str, float | int | None]] = {}
         for label, indexes in grouped_data.groupby(column, dropna=False, observed=True).groups.items():
             subset = x_test.index.isin(indexes)
             actual_proxy = y_test.loc[indexes]
@@ -327,12 +338,27 @@ def group_error_metrics(
             subset_probability = probabilities[subset]
             subset_prediction = predictions[subset]
             subset_volume_prediction = volume_predictions[subset]
+            actual_positives = int(actual_proxy.sum())
+            predicted_positives = int(subset_prediction.sum())
+            true_positives = int(((actual_proxy.to_numpy() == 1) & (subset_prediction == 1)).sum())
             groups[str(label)] = {
                 "n": int(len(indexes)),
+                "proxy_actual_positives": actual_positives,
+                "proxy_predicted_positives": predicted_positives,
+                "proxy_true_positives": true_positives,
                 "proxy_prevalence": float(actual_proxy.mean()),
-                "proxy_precision": float(precision_score(actual_proxy, subset_prediction, zero_division=0)),
-                "proxy_recall": float(recall_score(actual_proxy, subset_prediction, zero_division=0)),
-                "proxy_f1": float(f1_score(actual_proxy, subset_prediction, zero_division=0)),
+                "proxy_precision": (
+                    float(precision_score(actual_proxy, subset_prediction))
+                    if predicted_positives else None
+                ),
+                "proxy_recall": (
+                    float(recall_score(actual_proxy, subset_prediction))
+                    if actual_positives else None
+                ),
+                "proxy_f1": (
+                    float(f1_score(actual_proxy, subset_prediction))
+                    if actual_positives or predicted_positives else None
+                ),
                 "proxy_mean_probability": float(subset_probability.mean()),
                 "traffic_mae": float(mean_absolute_error(actual_volume, subset_volume_prediction)),
             }
@@ -467,7 +493,8 @@ def mine_association_rules(features: pd.DataFrame, out_dir: Path) -> pd.DataFram
 
 
 def explain_mlp_with_lime(
-    model: Pipeline, x_train: pd.DataFrame, x_test: pd.DataFrame, out_path: Path
+    model: object, x_train: pd.DataFrame, x_test: pd.DataFrame, out_path: Path,
+    task: str = "classification",
 ) -> dict[str, object]:
     categorical_positions = [MODEL_FEATURES.index(column) for column in CATEGORICAL_FEATURES]
     category_values = {
@@ -498,6 +525,8 @@ def explain_mlp_with_lime(
                 values[index] if 0 <= index < len(values) else "Unknown"
                 for index in rounded
             ]
+        if task == "regression":
+            return model.predict(frame[MODEL_FEATURES])
         return model.predict_proba(frame[MODEL_FEATURES])
 
     explainer = LimeTabularExplainer(
@@ -508,7 +537,7 @@ def explain_mlp_with_lime(
         categorical_names={
             MODEL_FEATURES.index(column): values for column, values in category_values.items()
         },
-        mode="classification",
+        mode=task,
         discretize_continuous=True,
         random_state=42,
     )
@@ -520,16 +549,19 @@ def explain_mlp_with_lime(
         num_samples=1200,
     )
     result = {
-        "model": "mlp_neural_network",
+        "model": "mlp_demand_regression" if task == "regression" else "mlp_neural_network",
         "method": "LIME tabular local surrogate",
         "test_observation_date_time": str(x_test.iloc[len(x_test) // 2]["date_time"]),
-        "predicted_proxy_probability": float(model.predict_proba(sample.to_frame().T)[0, 1]),
         "local_feature_contributions": [
             {"condition": condition, "contribution": float(weight)}
             for condition, weight in explanation.as_list()
         ],
         "limitation": "One local approximation; not a causal explanation or global model summary.",
     }
+    if task == "regression":
+        result["predicted_traffic_vehicles_per_hour"] = float(model.predict(sample.to_frame().T)[0])
+    else:
+        result["predicted_proxy_probability"] = float(model.predict_proba(sample.to_frame().T)[0, 1])
     save_json(out_path, result)
     return result
 
@@ -551,23 +583,31 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
         )
     mlflow.set_experiment("metro-traffic-capstone")
 
-    raw = load_processed_data(data_path)
-    split_index = int(len(raw) * 0.8)
-    if split_index < 2 or split_index >= len(raw):
-        raise ValueError("Not enough chronological observations for an 80/20 split.")
-    train_raw, test_raw = raw.iloc[:split_index], raw.iloc[split_index:]
+    raw = load_raw_model_data(data_path)
+    train_raw, validation_raw, test_raw = chronological_split(raw)
+    (train_raw, validation_raw, test_raw), imputation = impute_weather_from_training(
+        train_raw, validation_raw, test_raw
+    )
+    train_end = len(train_raw)
+    validation_end = train_end + len(validation_raw)
+    model_data = pd.concat([train_raw, validation_raw, test_raw])
     train_data, thresholds = create_targets(train_raw)
-    full_data, _ = create_targets(raw, (thresholds["q1"], thresholds["q2"], thresholds["q3"]))
-    test_data = full_data.iloc[split_index:].copy()
+    full_data, _ = create_targets(model_data, (thresholds["q1"], thresholds["q2"], thresholds["q3"]))
+    validation_data = full_data.iloc[train_end:validation_end].copy()
+    test_data = full_data.iloc[validation_end:].copy()
     train_features = add_model_features(train_data)
+    validation_features = add_model_features(validation_data)
     test_features = add_model_features(test_data)
     y_train = train_data["proxy_accident_risk"]
+    y_validation = validation_data["proxy_accident_risk"]
     y_test = test_data["proxy_accident_risk"]
-    if y_train.nunique() != 2 or y_test.nunique() != 2:
-        raise ValueError("Proxy label must contain both classes in chronological train and test splits.")
+    if any(y.nunique() != 2 for y in (y_train, y_validation, y_test)):
+        raise ValueError("Proxy label must contain both classes in each chronological period.")
     x_train = train_features
+    x_validation = validation_features
     x_test = test_features
     y_train_traffic = train_data["traffic_volume"]
+    y_validation_traffic = validation_data["traffic_volume"]
     y_test_traffic = test_data["traffic_volume"]
 
     class_counts = y_train.value_counts().to_dict()
@@ -575,25 +615,36 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
     majority_baseline = float((y_test == majority_label).mean())
     regression_baseline_mae = float(mean_absolute_error(y_test_traffic, np.repeat(y_train_traffic.median(), len(y_test))))
     logger.info(
-        "Chronological split: train=%s rows, test=%s rows; proxy positives train=%s, test=%s.",
-        len(x_train), len(x_test), int(y_train.sum()), int(y_test.sum())
+        "Chronological split: train=%s rows, validation=%s rows, test=%s rows.",
+        len(x_train), len(x_validation), len(x_test)
     )
 
-    classifiers, classification_results = fit_classifiers(x_train, y_train, x_test, y_test)
-    ablation_metrics = fit_ablation(x_train, y_train, x_test, y_test)
-    regressors, regression_results = fit_regressors(
-        x_train, y_train_traffic, x_test, y_test_traffic
+    classifiers, classification_validation = fit_classifiers(x_train, y_train, x_validation, y_validation)
+    regressors, regression_validation = fit_regressors(
+        x_train, y_train_traffic, x_validation, y_validation_traffic
     )
     best_classifier_name = max(
-        classification_results,
+        classification_validation,
         key=lambda name: (
-            classification_results[name]["f1"],
-            classification_results[name]["roc_auc"],
+            classification_validation[name]["f1"],
+            classification_validation[name]["roc_auc"],
         ),
     )
-    best_regressor_name = min(regression_results, key=lambda name: regression_results[name]["mae"])
+    best_regressor_name = min(regression_validation, key=lambda name: regression_validation[name]["mae"])
     best_classifier = classifiers[best_classifier_name]
     best_regressor = regressors[best_regressor_name]
+    classification_results = {
+        name: classification_metrics(y_test, model.predict_proba(x_test[MODEL_FEATURES])[:, 1])
+        for name, model in classifiers.items()
+    }
+    regression_results = {}
+    for name, model in regressors.items():
+        predictions = model.predict(x_test[MODEL_FEATURES])
+        regression_results[name] = {
+            "mae": float(mean_absolute_error(y_test_traffic, predictions)),
+            "r_squared": float(r2_score(y_test_traffic, predictions)),
+        }
+    ablation_metrics = fit_ablation(x_train, y_train, x_test, y_test)
 
     model_versions = {
         "proxy_risk_classifier": log_registered_model(
@@ -602,7 +653,7 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
             "MetroTrafficProxyRiskClassifier",
             x_train[MODEL_FEATURES],
             classification_results[best_classifier_name],
-            {"algorithm": best_classifier_name, "threshold": 0.5, "split": "chronological 80/20"},
+            {"algorithm": best_classifier_name, "threshold": 0.5, "split": "chronological 60/20/20"},
         ),
         "traffic_volume_regressor": log_registered_model(
             best_regressor,
@@ -610,11 +661,12 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
             "MetroTrafficVolumeRegressor",
             x_train[MODEL_FEATURES],
             regression_results[best_regressor_name],
-            {"algorithm": best_regressor_name, "split": "chronological 80/20"},
+            {"algorithm": best_regressor_name, "split": "chronological 60/20/20"},
         ),
     }
     joblib.dump(best_classifier, models_dir / "proxy_risk_classifier.joblib")
     joblib.dump(best_regressor, models_dir / "traffic_volume_regressor.joblib")
+    joblib.dump(regressors["mlp_demand_regression"], models_dir / "demand_neural_network.joblib")
 
     fairness = group_error_metrics(
         best_classifier, best_regressor, x_test, y_test, y_test_traffic
@@ -630,7 +682,7 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
             "date_start": str(raw["date_time"].min()),
             "date_end": str(raw["date_time"].max()),
             "columns": int(raw.attrs["part3_source_column_count"]),
-            "provenance_note": "Processed Part 2 output; Part 3 training does not rerun raw-to-clean processing.",
+            "provenance_note": "Part 2 cleaning is reused without imputation; weather imputation is fitted on training observations.",
             "part3_impossible_weather_values_set_missing": raw.attrs.get(
                 "part3_invalid_weather_counts", {}
             ),
@@ -638,12 +690,16 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
         "split": {
             "method": "chronological",
             "train_rows": int(len(train_data)),
+            "validation_rows": int(len(validation_data)),
             "test_rows": int(len(test_data)),
             "train_start": str(train_raw["date_time"].min()),
             "train_end": str(train_raw["date_time"].max()),
+            "validation_start": str(validation_raw["date_time"].min()),
+            "validation_end": str(validation_raw["date_time"].max()),
             "test_start": str(test_raw["date_time"].min()),
             "test_end": str(test_raw["date_time"].max()),
         },
+        "training_weather_imputation": imputation,
         "proxy_label": {
             "definition": "traffic_volume > training Q2 and (severe weather category or clouds_all >= 80)",
             "severe_weather_categories": sorted(
@@ -662,8 +718,10 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
             "median_training_traffic_mae": regression_baseline_mae,
         },
         "classification": classification_results,
+        "classification_validation": classification_validation,
         "classification_ablation_without_weather_features": ablation_metrics,
         "regression": regression_results,
+        "regression_validation": regression_validation,
         "selected_models": {
             "proxy_classifier": best_classifier_name,
             "traffic_regressor": best_regressor_name,
@@ -676,7 +734,7 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
     save_json(
         models_dir / "model_card.json",
         {
-            "model_version": "1.0",
+            "model_version": str(model_versions["proxy_risk_classifier"]),
             "dataset": metrics["dataset"],
             "selected_models": metrics["selected_models"],
             "predictor_features": MODEL_FEATURES,
@@ -694,6 +752,10 @@ def run(data_path: Path = DEFAULT_DATA) -> dict[str, object]:
     lime_summary = explain_mlp_with_lime(
         classifiers["mlp_neural_network"], x_train, x_test, models_dir / "lime_explanation.json"
     )
+    explain_mlp_with_lime(
+        regressors["mlp_demand_regression"], x_train, x_test,
+        models_dir / "demand_lime_explanation.json", task="regression",
+    )
     save_json(models_dir / "unsupervised_summary.json", cluster_summary)
     save_json(models_dir / "association_rules_summary.json", rules.head(10).to_dict(orient="records"))
     save_json(models_dir / "lime_summary.json", lime_summary)
@@ -706,6 +768,6 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Train and evaluate Part 3 traffic models.")
-    parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="Processed Part 2 traffic CSV.")
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="Raw traffic CSV; Part 2 cleaning is reused.")
     arguments = parser.parse_args()
     run(arguments.data)

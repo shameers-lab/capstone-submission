@@ -6,12 +6,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..feature_utils import create_targets, load_processed_data
+from ..feature_utils import (
+    chronological_split,
+    create_targets,
+    impute_weather_from_training,
+    load_raw_model_data,
+)
 
 logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PART3_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = PROJECT_ROOT / "part2_python" / "data" / "processed" / "traffic_features.csv"
+DEFAULT_DATA = PROJECT_ROOT / "Metro_Interstate_Traffic_Volume.csv"
 
 
 def numeric_psi(reference: pd.Series, current: pd.Series) -> float:
@@ -43,12 +48,9 @@ def categorical_psi(reference: pd.Series, current: pd.Series) -> float:
 
 
 def run_drift_check(data_path: Path, threshold: float = 0.2) -> dict[str, object]:
-    data = load_processed_data(data_path)
-    split_index = int(len(data) * 0.8)
-    reference = data.iloc[:split_index]
-    current = data.iloc[split_index:]
-    if reference.empty or current.empty:
-        raise ValueError("Chronological reference/current split produced an empty sample.")
+    data = load_raw_model_data(data_path)
+    reference, validation, current = chronological_split(data)
+    (reference, _, current), _ = impute_weather_from_training(reference, validation, current)
     numeric_features = ["temp", "rain_1h", "snow_1h", "clouds_all"]
     numeric_features = [name for name in numeric_features if name in data.columns]
     scores = {

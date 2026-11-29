@@ -3,6 +3,7 @@ import json
 import logging
 from datetime import date
 from pathlib import Path
+from typing import Sequence
 from xml.sax.saxutils import escape
 
 import numpy as np
@@ -198,7 +199,7 @@ def build_pdf(path: Path, title: str, story: list[object]) -> None:
     logger.info("Generated report PDF at %s.", path)
 
 
-def table(rows: list[list[str]], widths: list[float] | None = None) -> Table:
+def table(rows: Sequence[Sequence[str | Paragraph]], widths: list[float] | None = None) -> Table:
     result = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
     result.setStyle(
         TableStyle(
@@ -239,22 +240,19 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
         ),
         paragraph("Data coverage and sampling", styles["Heading1"]),
         paragraph(
-            f"The modeling input is the committed Part 2 processed table ({fmt(metrics['dataset']['rows'])} rows; "
+            f"The modeling input is the source CSV after shared Part 2 validation and cleaning ({fmt(metrics['dataset']['rows'])} rows; "
             f"{metrics['dataset']['date_start']} through {metrics['dataset']['date_end']}). "
-            "Part 3 consumes the processed artifact, whose Part 2 README records UCI Metro Interstate "
-            "source and cleaning counts. The unchanged raw CSV is at the repository root; "
-            "raw-to-processed cleaning is not rerun by Part 3. The data describes "
+            "Imputation is deferred until the chronological training period is defined. The data describes "
             "one corridor and historical hourly observations, not the full city, individual journeys, incidents, "
             "or a representative sample of all road users.",
             styles["Body"],
         ),
         paragraph(
-            "Part 2 and Part 3 now use consistent physical checks for temperature (150-400 K), rain/snow "
-            "(0-500 mm/hour), and cloud cover (0-100). The prior tracked Part 2 input contained a 9,831.3 "
-            "mm/hour rainfall value; Part 2 flags and median-imputes it while retaining its observation. "
-            f"Part 3 independently revalidated the current input and found "
-            f"{fmt(invalid_weather.get('rain_1h', 0))} remaining invalid rainfall value(s); any remaining "
-            "missing weather values are imputed within the training pipeline. No traffic-volume outlier was removed.",
+            "Shared physical checks cover temperature (150-400 K), rain/snow (0-500 mm/hour), and cloud cover "
+            "(0-100). Part 3 found "
+            f"{fmt(invalid_weather.get('temp', 0))} invalid temperature and "
+            f"{fmt(invalid_weather.get('rain_1h', 0))} invalid rainfall measurements; "
+            "weather values are imputed using training-only medians. No traffic-volume outlier was removed.",
             styles["Body"],
         ),
         paragraph("Proxy label, validity and leakage risk", styles["Heading1"]),
@@ -280,10 +278,11 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
         ),
         paragraph("Time validation, imbalance and model errors", styles["Heading1"]),
         paragraph(
-            f"Evaluation uses an ordered 80/20 chronological split: training through {split['train_end']} "
-            f"and holdout from {split['test_start']} to {split['test_end']}. Scaling/one-hot encoding "
-            "are fitted inside training pipelines. Classification uses a fixed 0.5 probability threshold and "
-            "class weighting; metrics are compared with the training-majority baseline. Results evaluate the "
+            f"Evaluation uses ordered training, validation and test periods: training through {split['train_end']}, "
+            f"validation from {split['validation_start']} to {split['validation_end']}, and test from "
+            f"{split['test_start']} to {split['test_end']}. Imputation, scaling and encoding use training "
+            "observations only; models are selected on validation scores before test evaluation. Classification "
+            "uses a fixed 0.5 threshold; logistic regression and random forest use class weighting. Results evaluate the "
             "constructed proxy only, not accident prediction.",
             styles["Body"],
         ),
@@ -309,16 +308,18 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
             styles["Body"],
         )
     )
-    group_rows = [["Holdout group", "n", "Proxy prevalence", "Precision", "Recall", "Traffic MAE"]]
+    group_rows = [["Holdout group", "n", "Actual +", "Pred. +", "Prev.", "Prec.", "Recall", "MAE"]]
     for group_column, groups in fairness.items():
         for name, values in groups.items():
             group_rows.append(
                 [
-                    f"{group_column}: {name}",
+                    paragraph(f"{group_column}: {name}", styles["TableBody"]),
                     fmt(values["n"]),
+                    fmt(values["proxy_actual_positives"]),
+                    fmt(values["proxy_predicted_positives"]),
                     fmt(values["proxy_prevalence"], 3),
-                    fmt(values["proxy_precision"], 3),
-                    fmt(values["proxy_recall"], 3),
+                    "n/a" if values["proxy_precision"] is None else fmt(values["proxy_precision"], 3),
+                    "n/a" if values["proxy_recall"] is None else fmt(values["proxy_recall"], 3),
                     fmt(values["traffic_mae"], 1),
                 ]
             )
@@ -327,12 +328,14 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
             paragraph("Observed error differences", styles["Heading1"]),
             paragraph(
                 "The following holdout summaries are descriptive and only include groups with at least 30 "
-                "records. Differences may reflect unequal sample composition and proxy-label construction; "
+                "records. Actual + and Pred. + are positive-label counts; n/a means a metric has a zero "
+                "denominator (no predicted positives for precision or no actual positives for recall). "
+                "Differences may reflect unequal sample composition and proxy-label construction; "
                 "they are not evidence of fairness or unfairness toward protected groups, which are not present "
                 "in the dataset.",
                 styles["Body"],
             ),
-            table(group_rows, [42 * mm, 13 * mm, 26 * mm, 22 * mm, 20 * mm, 25 * mm]),
+            table(group_rows, [37 * mm, 14 * mm, 20 * mm, 20 * mm, 16 * mm, 16 * mm, 17 * mm, 25 * mm]),
             paragraph("Governance and human oversight", styles["Heading1"]),
             paragraph(
                 "This is a research prototype for historical analysis and single-corridor timing advice. "
@@ -355,7 +358,7 @@ def responsible_ai_story(metrics: dict[str, object], styles: dict[str, Paragraph
             ),
             paragraph("Monitoring simulation", styles["Heading1"]),
             paragraph(
-                "The monitoring artifact compares the earlier training period with the later holdout period using "
+                "The monitoring artifact compares the earlier training period with the later test period using "
                 "population stability index (PSI). Its PASS/ALERT result is a retrospective drift simulation, "
                 "not a production service or evidence of accident-risk change. An alert requests investigation, "
                 "not automatic retraining or operational action.",
@@ -395,6 +398,7 @@ def final_report_story(
         regression_rows.append([name, fmt(values["mae"], 1), fmt(values["r_squared"], 3)])
     top_rules = load_json(PART3_DIR / "models" / "association_rules_summary.json")
     cluster = load_json(PART3_DIR / "models" / "unsupervised_summary.json")
+    demand_lime = load_json(PART3_DIR / "models" / "demand_lime_explanation.json")
     cluster_profiles = pd.read_csv(PART3_DIR / "models" / "cluster_profiles.csv")
     story: list[object] = [
         paragraph("Final Capstone Report", styles["TitleCenter"]),
@@ -407,25 +411,31 @@ def final_report_story(
         ),
         paragraph("Data and scope", styles["Heading1"]),
         paragraph(
-            f"Part 3 used the tracked Part 2 processed artifact with {fmt(metrics['dataset']['rows'])} rows and "
+            f"Part 3 reused Part 2 cleaning on the source CSV, yielding {fmt(metrics['dataset']['rows'])} rows and "
             f"{fmt(metrics['dataset']['columns'])} columns, dated {metrics['dataset']['date_start']} through "
-            f"{metrics['dataset']['date_end']}. Its README attributes the dataset to the UCI Metro Interstate "
-            "Traffic Volume data; the raw CSV was not available in this checkout, so its original cleaning and "
-            "schema validation were not independently rerun. Traffic is vehicles per hour; temperature is Kelvin; "
+            f"{metrics['dataset']['date_end']}. The source is the UCI Metro Interstate Traffic Volume data. "
+            "Training-only medians are used for model inputs. Traffic is vehicles per hour; temperature is Kelvin; "
             "cloud cover is the source 0–100 scale.",
             styles["Body"],
         ),
         paragraph("Part 1 — analytics", styles["Heading1"]),
         paragraph(
-            f"Recomputed from the available processed table: mean hourly traffic {fmt(part1['mean'], 2)}, "
+            f"Recomputed from the {fmt(part1['rows'])}-row processed table: mean hourly traffic {fmt(part1['mean'], 2)}, "
             f"median {fmt(part1['median'], 2)}, sample standard deviation {fmt(part1['std_sample'], 2)}, "
             f"sample variance {fmt(part1['variance_sample'], 2)}, range {fmt(part1['minimum'])}–"
             f"{fmt(part1['maximum'])}, and temperature/traffic Pearson correlation "
             f"{fmt(part1['temperature_correlation'], 4)}. Correlation is descriptive and does not establish "
-            "causality. Annual totals for the requested period are shown below.",
+            "causality. Unlike the Part 1 source-based report, this table excludes exact duplicates and "
+            "imputes invalid measurements, so their results differ. Annual totals for the requested period "
+            "are shown below.",
             styles["Body"],
         ),
         table(annual_rows, [25 * mm, 70 * mm, 35 * mm]),
+        paragraph(
+            "Year-to-year totals and percentage changes are affected by unequal observation coverage, "
+            "including partial years; they should not be interpreted as comparable changes in traffic demand.",
+            styles["Body"],
+        ),
         paragraph(
             "For the required probability exercise, congestion is traffic volume above 5,500 vehicles/hour, "
             "clear weather is weather_main=Clear, cloudy is weather_main=Clouds, and high temperature is above "
@@ -515,19 +525,20 @@ def final_report_story(
             styles["Body"],
         ),
         paragraph(
-            "Part 2 and Part 3 use the same physical measurement bounds. The prior tracked Part 2 input's "
-            "9,831.3 mm/hour rainfall value is now flagged and median-imputed before feature generation while "
-            "retaining the observation; Part 3 independently rechecks the current data and reports its own "
-            f"invalid-weather counts ({fmt(metrics['dataset']['part3_impossible_weather_values_set_missing'])}). "
-            "The processed table includes repeated timestamps, which Part 3 preserves as separate observations; "
+            "Part 2 and Part 3 use the same physical measurement bounds. Part 3 defers weather imputation "
+            "until after splitting and reports invalid-weather counts "
+            f"({fmt(metrics['dataset']['part3_impossible_weather_values_set_missing'])}). "
+            "The data includes repeated timestamps, which Part 3 preserves as separate observations; "
             "duplicate timestamps are not automatically duplicate records.",
             styles["Body"],
         ),
         paragraph("Part 3 — models and evaluation", styles["Heading1"]),
         paragraph(
-            f"Chronological training/holdout sizes were {fmt(metrics['split']['train_rows'])}/"
-            f"{fmt(metrics['split']['test_rows'])}; training ends {metrics['split']['train_end']} and holdout "
-            f"begins {metrics['split']['test_start']}. Preprocessing was fitted in training pipelines. "
+            f"Chronological training/validation/test sizes were {fmt(metrics['split']['train_rows'])}/"
+            f"{fmt(metrics['split']['validation_rows'])}/{fmt(metrics['split']['test_rows'])}; training ends "
+            f"{metrics['split']['train_end']}, validation ends {metrics['split']['validation_end']}, and test "
+            f"begins {metrics['split']['test_start']}. Weather medians, scaling and encoding were fitted "
+            "on training data. Models were selected using validation scores before final test evaluation. "
             "Classification estimates the explicitly defined congestion/weather proxy; current traffic, "
             "congestion label, and target fields were excluded as predictors. Because weather and congestion "
             "ingredients overlap with proxy-label inputs, residual definitional leakage remains.",
@@ -556,7 +567,7 @@ def final_report_story(
                     fmt(row["cluster"]),
                     fmt(row["observations"]),
                     fmt(row["mean_traffic"], 1),
-                    str(row["plain_language_interpretation"]),
+                    paragraph(str(row["plain_language_interpretation"]), styles["TableBody"]),
                 ]
                 for _, row in cluster_profiles.iterrows()
             ],
@@ -575,9 +586,15 @@ def final_report_story(
             [76 * mm, 24 * mm, 28 * mm, 20 * mm],
         ),
         paragraph(
-            "A compact multilayer perceptron was trained as an additional proxy classifier and explained with "
-            "one LIME local surrogate example. This explanation is local, approximate, and not causal; see "
-            "models/lime_explanation.json.",
+            "A multilayer perceptron regressor predicts traffic demand. On the final test period its MAE is "
+            f"{fmt(metrics['regression']['mlp_demand_regression']['mae'], 1)} vehicles/hour and R-squared is "
+            f"{fmt(metrics['regression']['mlp_demand_regression']['r_squared'], 3)}. For one test observation "
+            f"({demand_lime['test_observation_date_time']}), its predicted traffic was "
+            f"{fmt(demand_lime['predicted_traffic_vehicles_per_hour'], 1)} vehicles/hour. LIME's largest local "
+            f"contribution was {demand_lime['local_feature_contributions'][0]['condition']} "
+            f"({fmt(demand_lime['local_feature_contributions'][0]['contribution'], 1)} vehicles/hour). "
+            "This surrogate describes one prediction, not a causal or global effect; see "
+            "models/demand_lime_explanation.json. A separate MLP explains the proxy classification task.",
             styles["Body"],
         ),
         paragraph("Recommendations and MLOps simulation", styles["Heading1"]),
@@ -631,6 +648,7 @@ def main() -> None:
     styles.add(ParagraphStyle(name="TitleCenter", parent=styles["Title"], alignment=TA_CENTER, fontSize=20, leading=24))
     styles.add(ParagraphStyle(name="Subtitle", parent=styles["Normal"], alignment=TA_CENTER, fontSize=10, leading=14, spaceAfter=12))
     styles.add(ParagraphStyle(name="Body", parent=styles["BodyText"], fontSize=9, leading=12, spaceAfter=7))
+    styles.add(ParagraphStyle(name="TableBody", parent=styles["BodyText"], fontSize=8, leading=10))
     styles["Heading1"].fontSize = 13
     styles["Heading1"].leading = 16
     styles["Heading1"].spaceBefore = 8

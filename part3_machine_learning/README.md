@@ -4,15 +4,15 @@ This folder completes the machine-learning stage for the Metro Interstate traffi
 
 ## Data input and source
 
-The default input is the tracked Part 2 output:
+The default training and monitoring input is the unchanged source CSV:
 
 ```text
-part2_python/data/processed/traffic_features.csv
+Metro_Interstate_Traffic_Volume.csv
 ```
 
-The Part 2 README attributes the data to the UCI Metro Interstate Traffic Volume dataset and records its processing run. That processed file contains 48,187 rows and the expected source columns plus engineered fields. The unchanged raw CSV is at the repository root. Part 3 validates the processed-file schema but does not rerun raw-to-clean processing; use the Part 2 pipeline to reproduce that stage. It does not substitute another dataset. The source schema used here includes holiday, temperature (Kelvin), precipitation, snow, cloud cover (0–100), weather category, timestamp, and traffic volume (vehicles/hour). The source is licensed under CC BY 4.0; see the citation below when sharing or adapting it.
+Part 3 reuses the Part 2 validation, duplicate removal, category normalization, and physical-range checks, but defers imputation until after the chronological split. This prevents the full-data descriptive Part 2 imputations from leaking future information into model training. The cleaned descriptive Part 2 CSV remains the input to the recommendations and report's Part 1/2 summaries. The data source and license are attributed below.
 
-Part 3 independently rechecks physical measurement ranges without dropping observations: temperature must be 150–400 K, cloud cover 0–100, and hourly rain/snow 0–500 mm. The 500 mm/hour precipitation ceiling is intentionally broad. The prior tracked feature artifact contained one 9,831.3 mm rain value; Part 2 now flags and imputes it before feature generation while retaining the observation. Any out-of-range values that remain are set missing by Part 3, and supervised imputers are fitted on training data only. The current Part 3 processed input is revalidated against these same bounds.
+Temperature must be 150–400 K, cloud cover 0–100, and hourly rain/snow 0–500 mm. The 500 mm/hour precipitation ceiling is intentionally broad. Impossible weather measurements are set missing; training-period monthly temperature medians and training-period global weather medians fill missing values in all three periods. A training-global temperature median is the fallback for a month with no valid training temperatures. Rows lacking an observed traffic target or valid timestamp are excluded rather than imputing a target.
 
 The Part 2 data layer preserves the source's literal `None` holiday value as the no-holiday category. For compatibility with the already fitted categorical encoders, `add_model_features` maps that source value to `Unknown` at the Part 3 model-input boundary; true missing and blank holiday values also use `Unknown`. This keeps the model's training feature matrix consistent while preserving the source meaning in the shared processed data.
 
@@ -40,19 +40,19 @@ python -m part3_machine_learning.generate_reports
 python -m unittest discover -s part3_machine_learning/tests -p "test_*.py"
 ```
 
-Optional custom processed CSV:
+Optional custom raw source CSV with the same schema:
 
 ```powershell
-python -m part3_machine_learning.train_models --data "path\to\traffic_features.csv"
+python -m part3_machine_learning.train_models --data "path\to\raw_traffic.csv"
 ```
 
-Training sorts observations chronologically and uses the first 80% for training and the last 20% for the holdout. Scalers and one-hot encoders are fit inside model pipelines on training rows only. Classification threshold is 0.5. Run results, parameters, metrics, model files, a local MLflow tracking store, group-level error summaries, cluster profiles, rules, a LIME explanation, and model metadata are written below this folder. Model/report metrics are generated from the input; no values are hard-coded as findings.
+Training sorts observations chronologically and assigns approximately 60% to training, 20% to validation and 20% to the final test, keeping equal timestamps together. Training-only weather medians, quartiles, scalers and encoders are reused on later periods. The best proxy classifier (validation F1, then ROC AUC) and traffic regressor (validation MAE) are chosen before test evaluation; they remain fitted on the training period. Test metrics for all candidates are provided for comparison, not selection. Classification threshold is 0.5. Neural models do not use a random early-stopping validation subset. Model/report metrics are generated from the input.
 
 ## Folder map
 
 - `train_models.py`, `feature_utils.py` — target construction, classification, regression, clustering, rule mining, LIME, and MLflow.
 - `notebooks/` — reproducible notebook entry point for the scripts.
-- `models/` — fitted joblib artifacts and generated metrics, model card, cluster/rule results, and explanation.
+- `models/` — fitted joblib artifacts, including the demand neural network, metrics, model card, cluster/rule results, and local explanations.
 - `mlflow/` — MLflow README and portable run/version summary; training creates an ignored local SQLite store and artifact files.
 - `deployment/` — FastAPI mock prediction service.
 - `recommendation_system/` — single-corridor historical timing-window summary.
@@ -66,7 +66,9 @@ The repository root contains `final_capstone_report.pdf`. Report source and gene
 
 ### Classification and regression
 
-Classification compares logistic regression, random forest, and a small multilayer perceptron; regression compares Ridge and random forest for traffic volume. The report includes accuracy, precision, recall, F1, ROC AUC, MAE, and R-squared, plus majority-class and training-median baselines. The proxy target may be imbalanced; class weighting is used for classification, but reported scores do not estimate accident prediction performance.
+Classification compares logistic regression, random forest, and a small multilayer perceptron; regression compares Ridge, random forest and a neural network for traffic volume. The report includes accuracy, precision, recall, F1, ROC AUC, MAE, and R-squared, plus majority-class and training-median baselines. The proxy target may be imbalanced; class weighting is used for logistic regression and random forest, while the MLP is unweighted. Reported scores do not estimate accident prediction performance.
+
+Group-error results include actual, predicted, and true positive counts. Precision is unavailable when a group has no predicted positives; recall is unavailable when it has no actual positives; F1 is unavailable when both counts are zero. Unavailable metrics are `null` in the JSON and `n/a` in the responsible-AI report.
 
 ### Clustering and association rules
 
@@ -74,15 +76,15 @@ K-means clusters scaled traffic volume, time cycles, temperature, precipitation,
 
 ### Neural network and explanation
 
-The MLP is the neural-network model. LIME provides one local surrogate explanation of an MLP prediction; it is approximate and local rather than causal or a global account of model behavior.
+An MLP regressor predicts traffic demand; its target scaling is fitted on training data only. `models/demand_lime_explanation.json` contains a LIME local surrogate for one test prediction, in vehicles/hour. A separate MLP classifies the proxy label and also has a LIME explanation. Both explanations are approximate, local and non-causal.
 
 ### Advanced technique: MLflow experiment tracking
 
-MLflow is used to compare chronological-holdout metrics and estimator parameters across the candidate algorithms, retain model artifacts, and register the selected proxy classifier and traffic regressor with versions. This makes the experiment and model lineage inspectable and repeatable without a hosted service. The tracking database and artifacts are local to this checkout; they are not backed up or shared, and registry versions alone do not establish model validity.
+MLflow records validation metrics and estimator parameters for candidates, and final test metrics for the selected registered proxy classifier and traffic regressor. Earlier runs with different split designs may remain in the local history; inspect each run's split parameters. The tracking database and artifacts are local to this checkout; they are not backed up or shared, and registry versions alone do not establish model validity.
 
 ### Recommendations, deployment, and monitoring
 
-The timing recommender ranks lower historical hourly averages by weekday/weekend and weather where sample counts support it. It addresses one corridor only and omits incidents, events, road works, and live traffic. The FastAPI service exposes a mock proxy endpoint:
+The timing recommender ranks lower historical hourly averages by weekday/weekend and weather where sample counts support it. It addresses one corridor only and omits incidents, events, road works, and live traffic. The monitoring reference and current windows match the training and test periods; the validation period is excluded from that comparison. The FastAPI service exposes a mock proxy endpoint:
 
 ```powershell
 python -m uvicorn part3_machine_learning.deployment.app:app --host 127.0.0.1 --port 8000

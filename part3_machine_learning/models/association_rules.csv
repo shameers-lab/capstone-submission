@@ -1,38 +1,39 @@
 antecedent,consequent,antecedent_count,support,confidence,lift
-time_band=Midday AND day_type=Weekday,high_or_severe_congestion,8448,0.17106273476248782,0.9757339015151515,1.9507795831180237
-time_band=Midday AND weather_group=Rain,high_or_severe_congestion,1791,0.036109324091559966,0.9715242881072027,1.9423633254925639
-time_band=Midday AND weather_group=Other,high_or_severe_congestion,4516,0.09037707265445037,0.9643489813994686,1.9280177730767651
-time_band=AM peak AND day_type=Weekday,high_or_severe_congestion,5883,0.11770809554444145,0.9641339452660207,1.9275878524825218
-time_band=Midday AND weather_group=Clear,high_or_severe_congestion,2903,0.05800319588270696,0.9627971064416121,1.9249151177537949
-time_band=Midday,high_or_severe_congestion,11786,0.23346545748853426,0.9545223146105549,1.9083713705974115
-time_band=Midday AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,1654,0.031606034822670014,0.9207980652962515,1.8409466588843446
-time_band=Midday AND day_type=Weekend,high_or_severe_congestion,3338,0.062402722726046446,0.9008388256440982,1.801042257543447
-time_band=Midday AND weather_group=Snow,high_or_severe_congestion,743,0.013883412538651503,0.9004037685060565,1.8001724501286758
-time_band=PM peak AND weather_group=Other,high_or_severe_congestion,3158,0.05621848216323905,0.8578214059531349,1.7150377598814917
-time_band=PM peak AND weather_group=Clear,high_or_severe_congestion,1910,0.033556768423018656,0.8465968586387435,1.6925965823261608
-time_band=PM peak AND day_type=Weekday,high_or_severe_congestion,5640,0.09838753190694585,0.8406028368794326,1.6806127666048136
-time_band=PM peak AND weather_group=Rain,high_or_severe_congestion,1326,0.02278622865088094,0.8280542986425339,1.6555245410624753
-time_band=PM peak,high_or_severe_congestion,7861,0.13431008363251498,0.8233049230377815,1.646029139756932
-time_band=PM peak AND day_type=Weekend,high_or_severe_congestion,2221,0.035922551725569137,0.7793786582620441,1.5582075929662733
-time_band=AM peak AND weather_group=Rain,high_or_severe_congestion,1277,0.01998464316101853,0.7541111981205951,1.5076904947239698
-time_band=AM peak AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,2036,0.030734430448046152,0.7274066797642437,1.454300293660261
-time_band=AM peak AND weather_group=Other,high_or_severe_congestion,2216,0.033183223691037,0.7215703971119134,1.4426318448938582
-time_band=PM peak AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,859,0.012825035798036816,0.719441210710128,1.4383749738813765
-time_band=AM peak,high_or_severe_congestion,8264,0.12337352397949654,0.7193852855759922,1.4382631630590963
-time_band=AM peak AND weather_group=Clear,high_or_severe_congestion,2035,0.02928175649033972,0.6933660933660933,1.386243130903325
-day_type=Weekday AND weather_group=Other,high_or_severe_congestion,10917,0.13985099715690955,0.6172941284235596,1.2341528572876137
-weather_group=Other,high_or_severe_congestion,15162,0.18314068109656131,0.5820472233214615,1.1636839079823778
-day_type=Weekday AND weather_group=Rain,high_or_severe_congestion,5500,0.06312905970489967,0.5530909090909091,1.105791703442189
-day_type=Weekday,high_or_severe_congestion,34487,0.3926577707680495,0.5486415170933975,1.0968960577619926
-day_type=Weekday AND weather_group=Snow,high_or_severe_congestion,2159,0.023657833025504803,0.5280222325150533,1.0556720321219348
-day_type=Weekday AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,5917,0.06377238674331251,0.5193510224776069,1.0383357281606689
-weather_group=Rain,high_or_severe_congestion,7492,0.07983481021852366,0.5134810464495462,1.0265999164079447
-day_type=Weekday AND weather_group=Clear,high_or_severe_congestion,9268,0.09483885695312014,0.49309451877427707,0.9858412404022939
-day_type=Weekend AND weather_group=Other,high_or_severe_congestion,4245,0.043289683939651775,0.49140164899882216,0.9824566948927991
-weather_group=Snow,high_or_severe_congestion,2875,0.027642310166642457,0.463304347826087,0.9262819105757055
-weather_group=Clear,high_or_severe_congestion,13384,0.12434889077967086,0.4476987447698745,0.8950817116515618
-weather_group=Fog_or_low_visibility,high_or_severe_congestion,8241,0.07591259053271629,0.4438781701249848,0.8874432571493089
-day_type=Weekend AND weather_group=Rain,high_or_severe_congestion,1992,0.016705750513624006,0.4041164658634538,0.8079478939740373
-day_type=Weekend,high_or_severe_congestion,13700,0.10751862535538631,0.3781751824817518,0.7560836245227854
-day_type=Weekend AND weather_group=Clear,high_or_severe_congestion,4116,0.02951003382655073,0.3454810495626822,0.690718419022362
-day_type=Weekend AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,2324,0.01214020378940378,0.25172117039586916,0.5032647928746887
+time_band=Midday AND day_type=Weekday,high_or_severe_congestion,8448,0.1713532695540291,0.9773910984848485,1.9316522378266507
+time_band=Midday AND weather_group=Rain,high_or_severe_congestion,1791,0.03625459148733061,0.9754327191513121,1.9277818242040965
+time_band=Midday AND weather_group=Other,high_or_severe_congestion,4516,0.09060534999066139,0.9667847652790079,1.9106905702772354
+time_band=Midday AND weather_group=Clear,high_or_severe_congestion,2903,0.05818996824869778,0.9658973475714778,1.9089367356011322
+time_band=AM peak AND day_type=Weekday,high_or_severe_congestion,5883,0.11787411542532218,0.965493795682475,1.908139181878083
+time_band=Midday,high_or_severe_congestion,11786,0.2343993193184884,0.9583404038689971,1.8940016832595916
+time_band=Midday AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,1654,0.03183431215888102,0.9274486094316807,1.8329491486623084
+time_band=Midday AND day_type=Weekend,high_or_severe_congestion,3338,0.0630460497644593,0.9101258238466148,1.7987135211917327
+time_band=Midday AND weather_group=Snow,high_or_severe_congestion,743,0.014028679934422148,0.9098250336473755,1.7981190589929492
+time_band=PM peak AND weather_group=Clear,high_or_severe_congestion,1910,0.03457364019341316,0.8722513089005236,1.7238607916491482
+time_band=PM peak AND weather_group=Other,high_or_severe_congestion,3158,0.05700707659742254,0.869854338188727,1.7191235745345006
+time_band=PM peak AND day_type=Weekday,high_or_severe_congestion,5640,0.1000892356859734,0.8551418439716312,1.690046757257854
+time_band=PM peak AND weather_group=Rain,high_or_severe_congestion,1326,0.023118268412642414,0.8401206636500754,1.6603598728285698
+time_band=PM peak,high_or_severe_congestion,7861,0.13675887687550584,0.8383157359114617,1.6567927309640558
+time_band=PM peak AND day_type=Weekend,high_or_severe_congestion,2221,0.03666964118953245,0.7955875731652409,1.57234756739043
+time_band=AM peak AND weather_group=Rain,high_or_severe_congestion,1277,0.020067653101458898,0.7572435395458105,1.4965669116599938
+time_band=PM peak AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,859,0.013032560649137733,0.7310826542491269,1.444864238384984
+time_band=AM peak AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,2036,0.0308796978438168,0.730844793713163,1.444394146282347
+time_band=AM peak AND weather_group=Other,high_or_severe_congestion,2216,0.033369996057027826,0.7256317689530686,1.4340914629866917
+time_band=AM peak,high_or_severe_congestion,8264,0.12405835598812957,0.723378509196515,1.429638266862951
+time_band=AM peak AND weather_group=Clear,high_or_severe_congestion,2035,0.029468528856330545,0.6977886977886978,1.3790642269027964
+day_type=Weekday AND weather_group=Other,high_or_severe_congestion,10917,0.14090937389752423,0.6219657415040762,1.229212664500735
+weather_group=Other,high_or_severe_congestion,15162,0.18486313736069895,0.5875214351668645,1.161139176293401
+day_type=Weekday AND weather_group=Rain,high_or_severe_congestion,5500,0.06350260443688131,0.5563636363636364,1.099560927957286
+day_type=Weekday,high_or_severe_congestion,34487,0.39579139601967334,0.5530199785426393,1.0929527399735117
+day_type=Weekday AND weather_group=Snow,high_or_severe_congestion,2159,0.02380310042127545,0.5312644742936544,1.0499565754568259
+day_type=Weekday AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,5917,0.06412517899018408,0.5222241000507014,1.032089767416256
+weather_group=Rain,high_or_severe_congestion,7492,0.08056114719737689,0.5181526962092899,1.0240433095003303
+day_type=Weekday AND weather_group=Clear,high_or_severe_congestion,9268,0.09598024363417519,0.4990289167026327,0.9862483147055108
+day_type=Weekend AND weather_group=Other,high_or_severe_congestion,4245,0.043953763463174714,0.4989399293286219,0.9860724458435857
+weather_group=Snow,high_or_severe_congestion,2875,0.027932844958183742,0.4681739130434783,0.9252684910108313
+weather_group=Clear,high_or_severe_congestion,13384,0.12661091165667088,0.455842797369994,0.9008980755011033
+weather_group=Fog_or_low_visibility,high_or_severe_congestion,8241,0.07655591757112915,0.4476398495328237,0.8846863025772363
+day_type=Weekend AND weather_group=Rain,high_or_severe_congestion,1992,0.01705854276049557,0.4126506024096386,0.815535828820985
+day_type=Weekend,high_or_severe_congestion,13700,0.11019569593458817,0.3875912408759124,0.7660101355133948
+day_type=Weekend AND weather_group=Clear,high_or_severe_congestion,4116,0.030630668022495693,0.358600583090379,0.7087148838231521
+day_type=Weekend AND weather_group=Fog_or_low_visibility,high_or_severe_congestion,2324,0.012430738580945068,0.25774526678141135,0.5093909921415745
+time_band=Evening,high_or_severe_congestion,7995,0.010749787287027622,0.06479049405878674,0.12804772115539156

@@ -1,4 +1,5 @@
 import logging
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -12,11 +13,13 @@ from ..feature_utils import MODEL_FEATURES, add_model_features
 logger = logging.getLogger(__name__)
 PART3_DIR = Path(__file__).resolve().parents[1]
 MODEL_PATH = PART3_DIR / "models" / "proxy_risk_classifier.joblib"
+MODEL_CARD_PATH = PART3_DIR / "models" / "model_card.json"
 if not MODEL_PATH.is_file():
     raise FileNotFoundError(
         f"Trained model is unavailable at {MODEL_PATH}; run the Part 3 training command first."
     )
 MODEL = joblib.load(MODEL_PATH)
+MODEL_VERSION = str(json.loads(MODEL_CARD_PATH.read_text(encoding="utf-8"))["model_version"])
 app = FastAPI(
     title="Metro Traffic Proxy Classification Demo",
     version="1.0.0",
@@ -68,7 +71,7 @@ def predict(request: PredictionRequest) -> dict[str, object]:
         "proxy_positive": probability >= 0.5,
         "proxy_probability": probability,
         "threshold": 0.5,
-        "model_version": "1.0",
+        "model_version": MODEL_VERSION,
         "warning": (
             "This output is not an accident prediction, does not estimate actual accident likelihood, "
             "and must not be used for real-world safety decisions."

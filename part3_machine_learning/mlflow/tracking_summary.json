@@ -350,10 +350,1095 @@
         "mae": 289.4704806844414,
         "r_squared": 0.929454133541521
       }
+    },
+    {
+      "run_id": "7b2f0b19523744c280bf4b760601cae4",
+      "run_name": "proxy_classification_logistic_regression",
+      "parameters": {
+        "algorithm": "logistic_regression",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.C": "1.0",
+        "estimator.class_weight": "balanced",
+        "estimator.dual": "False",
+        "estimator.fit_intercept": "True",
+        "estimator.intercept_scaling": "1",
+        "estimator.max_iter": "1200",
+        "estimator.multi_class": "deprecated",
+        "estimator.penalty": "l2",
+        "estimator.random_state": "42",
+        "estimator.solver": "lbfgs",
+        "estimator.tol": "0.0001",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.8575578379499949,
+        "precision": 0.6769368830391863,
+        "recall": 0.8853677621283255,
+        "f1": 0.767248686218003,
+        "roc_auc": 0.950927654811483
+      }
+    },
+    {
+      "run_id": "88957ddb5d1046ff9b133478abe4c69b",
+      "run_name": "proxy_classification_random_forest",
+      "parameters": {
+        "algorithm": "random_forest",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.class_weight": "balanced_subsample",
+        "estimator.criterion": "gini",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "sqrt",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9751011515717398,
+        "precision": 0.9383043149129447,
+        "recall": 0.9698748043818466,
+        "f1": 0.9538283955367449,
+        "roc_auc": 0.9931926374000035
+      }
+    },
+    {
+      "run_id": "dfd599cd34314fd9832f171b9713b271",
+      "run_name": "proxy_classification_mlp_neural_network",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "True",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9784209980288412,
+        "precision": 0.9539829853054911,
+        "recall": 0.9651799687010955,
+        "f1": 0.9595488136911707,
+        "roc_auc": 0.9944042105709696
+      }
+    },
+    {
+      "run_id": "be4ecbc34506471abf4199be8d33e6ce",
+      "run_name": "traffic_regression_ridge_regression",
+      "parameters": {
+        "algorithm": "ridge_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.alpha": "1.0",
+        "estimator.copy_X": "True",
+        "estimator.fit_intercept": "True",
+        "estimator.positive": "False",
+        "estimator.solver": "auto",
+        "estimator.tol": "0.0001"
+      },
+      "metrics": {
+        "mae": 843.9598689914445,
+        "r_squared": 0.7003087773420786
+      }
+    },
+    {
+      "run_id": "2912d71cda314c928f79aae6a31a7ab5",
+      "run_name": "traffic_regression_random_forest_regression",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.criterion": "squared_error",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "1.0",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 258.71293632314035,
+        "r_squared": 0.9525931323297625
+      }
+    },
+    {
+      "run_id": "36e6471760b142dea2c396ef8cb67a7d",
+      "run_name": "traffic_regression_mlp_demand_regression",
+      "parameters": {
+        "algorithm": "mlp_demand_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.loss": "squared_error",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 264.55862730597875,
+        "r_squared": 0.9530032485858727
+      }
+    },
+    {
+      "run_id": "b4647cbfa8aa4de48e25c2b72e3c7b8c",
+      "run_name": "registered_MetroTrafficProxyRiskClassifier",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "threshold": "0.5",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "accuracy": 0.9716746212907242,
+        "precision": 0.9226053639846743,
+        "recall": 0.9713594191206132,
+        "f1": 0.9463548830811555,
+        "roc_auc": 0.9895619924786843
+      }
+    },
+    {
+      "run_id": "1ea7539e21b14847907cde5dbfb148ee",
+      "run_name": "registered_MetroTrafficVolumeRegressor",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "mae": 297.68782304013786,
+        "r_squared": 0.9272264857432013
+      }
+    },
+    {
+      "run_id": "1ee5960c012f4b1eadb4dcb4f76ff8c1",
+      "run_name": "proxy_classification_logistic_regression",
+      "parameters": {
+        "algorithm": "logistic_regression",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.C": "1.0",
+        "estimator.class_weight": "balanced",
+        "estimator.dual": "False",
+        "estimator.fit_intercept": "True",
+        "estimator.intercept_scaling": "1",
+        "estimator.max_iter": "1200",
+        "estimator.multi_class": "deprecated",
+        "estimator.penalty": "l2",
+        "estimator.random_state": "42",
+        "estimator.solver": "lbfgs",
+        "estimator.tol": "0.0001",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.8575578379499949,
+        "precision": 0.6769368830391863,
+        "recall": 0.8853677621283255,
+        "f1": 0.767248686218003,
+        "roc_auc": 0.950927654811483
+      }
+    },
+    {
+      "run_id": "1924b7899f624762a2490da1e2fd95b3",
+      "run_name": "proxy_classification_random_forest",
+      "parameters": {
+        "algorithm": "random_forest",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.class_weight": "balanced_subsample",
+        "estimator.criterion": "gini",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "sqrt",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9751011515717398,
+        "precision": 0.9383043149129447,
+        "recall": 0.9698748043818466,
+        "f1": 0.9538283955367449,
+        "roc_auc": 0.9931926374000035
+      }
+    },
+    {
+      "run_id": "7c9f916651af484499dcd3db36289e48",
+      "run_name": "proxy_classification_mlp_neural_network",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "True",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9784209980288412,
+        "precision": 0.9539829853054911,
+        "recall": 0.9651799687010955,
+        "f1": 0.9595488136911707,
+        "roc_auc": 0.9944042105709696
+      }
+    },
+    {
+      "run_id": "a1eb0dd93c2e44d3ba762190ac64e77c",
+      "run_name": "traffic_regression_ridge_regression",
+      "parameters": {
+        "algorithm": "ridge_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.alpha": "1.0",
+        "estimator.copy_X": "True",
+        "estimator.fit_intercept": "True",
+        "estimator.positive": "False",
+        "estimator.solver": "auto",
+        "estimator.tol": "0.0001"
+      },
+      "metrics": {
+        "mae": 843.9598689914445,
+        "r_squared": 0.7003087773420786
+      }
+    },
+    {
+      "run_id": "4c7649547bf046e9b69052010f048192",
+      "run_name": "traffic_regression_random_forest_regression",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.criterion": "squared_error",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "1.0",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 258.71293632314035,
+        "r_squared": 0.9525931323297625
+      }
+    },
+    {
+      "run_id": "bc3ec6581343419fa28f4c9dcfb7ce5c",
+      "run_name": "traffic_regression_mlp_demand_regression",
+      "parameters": {
+        "algorithm": "mlp_demand_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.loss": "squared_error",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 264.55862730597875,
+        "r_squared": 0.9530032485858727
+      }
+    },
+    {
+      "run_id": "9e0c8ea0ae874e6fa30a3218803b6c20",
+      "run_name": "registered_MetroTrafficProxyRiskClassifier",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "threshold": "0.5",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "accuracy": 0.9716746212907242,
+        "precision": 0.9226053639846743,
+        "recall": 0.9713594191206132,
+        "f1": 0.9463548830811555,
+        "roc_auc": 0.9895619924786843
+      }
+    },
+    {
+      "run_id": "f26e56150fa44d9895036d7db96091aa",
+      "run_name": "registered_MetroTrafficVolumeRegressor",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "mae": 297.68782304013786,
+        "r_squared": 0.9272264857432013
+      }
+    },
+    {
+      "run_id": "c13d8b3239444238bb683637a1179e55",
+      "run_name": "proxy_classification_logistic_regression",
+      "parameters": {
+        "algorithm": "logistic_regression",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.C": "1.0",
+        "estimator.class_weight": "balanced",
+        "estimator.dual": "False",
+        "estimator.fit_intercept": "True",
+        "estimator.intercept_scaling": "1",
+        "estimator.max_iter": "1200",
+        "estimator.multi_class": "deprecated",
+        "estimator.penalty": "l2",
+        "estimator.random_state": "42",
+        "estimator.solver": "lbfgs",
+        "estimator.tol": "0.0001",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.8575578379499949,
+        "precision": 0.6769368830391863,
+        "recall": 0.8853677621283255,
+        "f1": 0.767248686218003,
+        "roc_auc": 0.950927654811483
+      }
+    },
+    {
+      "run_id": "f2f8b499cdd94a26bd416678a0294bbf",
+      "run_name": "proxy_classification_random_forest",
+      "parameters": {
+        "algorithm": "random_forest",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.class_weight": "balanced_subsample",
+        "estimator.criterion": "gini",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "sqrt",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9751011515717398,
+        "precision": 0.9383043149129447,
+        "recall": 0.9698748043818466,
+        "f1": 0.9538283955367449,
+        "roc_auc": 0.9931926374000035
+      }
+    },
+    {
+      "run_id": "0d95b59da1654ca79220aba3613a2c5e",
+      "run_name": "proxy_classification_mlp_neural_network",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "True",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9784209980288412,
+        "precision": 0.9539829853054911,
+        "recall": 0.9651799687010955,
+        "f1": 0.9595488136911707,
+        "roc_auc": 0.9944042105709696
+      }
+    },
+    {
+      "run_id": "02a53e34a53042db9cd6cc3dac7f0758",
+      "run_name": "traffic_regression_ridge_regression",
+      "parameters": {
+        "algorithm": "ridge_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.alpha": "1.0",
+        "estimator.copy_X": "True",
+        "estimator.fit_intercept": "True",
+        "estimator.positive": "False",
+        "estimator.solver": "auto",
+        "estimator.tol": "0.0001"
+      },
+      "metrics": {
+        "mae": 843.9598689914445,
+        "r_squared": 0.7003087773420786
+      }
+    },
+    {
+      "run_id": "9e9230f440144d9cad5af670394c64dd",
+      "run_name": "traffic_regression_random_forest_regression",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.criterion": "squared_error",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "1.0",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 258.71293632314035,
+        "r_squared": 0.9525931323297625
+      }
+    },
+    {
+      "run_id": "9f3332fed7d743c1ada1972c07639644",
+      "run_name": "traffic_regression_mlp_demand_regression",
+      "parameters": {
+        "algorithm": "mlp_demand_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.loss": "squared_error",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 264.55862730597875,
+        "r_squared": 0.9530032485858727
+      }
+    },
+    {
+      "run_id": "bf3c0749b0d64fed9f9d45ecef4e8f6f",
+      "run_name": "registered_MetroTrafficProxyRiskClassifier",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "threshold": "0.5",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "accuracy": 0.9716746212907242,
+        "precision": 0.9226053639846743,
+        "recall": 0.9713594191206132,
+        "f1": 0.9463548830811555,
+        "roc_auc": 0.9895619924786843
+      }
+    },
+    {
+      "run_id": "d0678d2b23e341349e95b79dcfe3d242",
+      "run_name": "registered_MetroTrafficVolumeRegressor",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "mae": 297.68782304013786,
+        "r_squared": 0.9272264857432013
+      }
+    },
+    {
+      "run_id": "67aa5ee7307a42268376028fe3725604",
+      "run_name": "proxy_classification_logistic_regression",
+      "parameters": {
+        "algorithm": "logistic_regression",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.C": "1.0",
+        "estimator.class_weight": "balanced",
+        "estimator.dual": "False",
+        "estimator.fit_intercept": "True",
+        "estimator.intercept_scaling": "1",
+        "estimator.max_iter": "1200",
+        "estimator.multi_class": "deprecated",
+        "estimator.penalty": "l2",
+        "estimator.random_state": "42",
+        "estimator.solver": "lbfgs",
+        "estimator.tol": "0.0001",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.8575578379499949,
+        "precision": 0.6769368830391863,
+        "recall": 0.8853677621283255,
+        "f1": 0.767248686218003,
+        "roc_auc": 0.950927654811483
+      }
+    },
+    {
+      "run_id": "230139d1c3cf426c9831dc57f883ff9e",
+      "run_name": "proxy_classification_random_forest",
+      "parameters": {
+        "algorithm": "random_forest",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.class_weight": "balanced_subsample",
+        "estimator.criterion": "gini",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "sqrt",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9751011515717398,
+        "precision": 0.9383043149129447,
+        "recall": 0.9698748043818466,
+        "f1": 0.9538283955367449,
+        "roc_auc": 0.9931926374000035
+      }
+    },
+    {
+      "run_id": "204171e6ec44404fb300b911833f8d1f",
+      "run_name": "proxy_classification_mlp_neural_network",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9780060172217035,
+        "precision": 0.9525096525096525,
+        "recall": 0.9651799687010955,
+        "f1": 0.9588029537504859,
+        "roc_auc": 0.9958929301726874
+      }
+    },
+    {
+      "run_id": "73a9d5899e984e229d0ff5ee6ee0072e",
+      "run_name": "traffic_regression_ridge_regression",
+      "parameters": {
+        "algorithm": "ridge_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.alpha": "1.0",
+        "estimator.copy_X": "True",
+        "estimator.fit_intercept": "True",
+        "estimator.positive": "False",
+        "estimator.solver": "auto",
+        "estimator.tol": "0.0001"
+      },
+      "metrics": {
+        "mae": 843.9598689914445,
+        "r_squared": 0.7003087773420786
+      }
+    },
+    {
+      "run_id": "0eede433e35c4d0d8248c8c7f85b7680",
+      "run_name": "traffic_regression_random_forest_regression",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.criterion": "squared_error",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "1.0",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 258.7129363231403,
+        "r_squared": 0.9525931323297625
+      }
+    },
+    {
+      "run_id": "de3d123734014fe2afd346c5901cf28f",
+      "run_name": "traffic_regression_mlp_demand_regression",
+      "parameters": {
+        "algorithm": "mlp_demand_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.loss": "squared_error",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 264.55862730597875,
+        "r_squared": 0.9530032485858727
+      }
+    },
+    {
+      "run_id": "eb0915364c044d10bd9d4f67a55a3159",
+      "run_name": "registered_MetroTrafficProxyRiskClassifier",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "threshold": "0.5",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "accuracy": 0.9700145258352355,
+        "precision": 0.9198619631901841,
+        "recall": 0.9677289229528035,
+        "f1": 0.9431885197562414,
+        "roc_auc": 0.9906192319999801
+      }
+    },
+    {
+      "run_id": "b191a4ae8edc4950bc75b42db992c635",
+      "run_name": "registered_MetroTrafficVolumeRegressor",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "mae": 297.6878230401379,
+        "r_squared": 0.9272264857432013
+      }
+    },
+    {
+      "run_id": "aa9ef77161d6454bb85acb556f235981",
+      "run_name": "proxy_classification_logistic_regression",
+      "parameters": {
+        "algorithm": "logistic_regression",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.C": "1.0",
+        "estimator.class_weight": "balanced",
+        "estimator.dual": "False",
+        "estimator.fit_intercept": "True",
+        "estimator.intercept_scaling": "1",
+        "estimator.max_iter": "1200",
+        "estimator.multi_class": "deprecated",
+        "estimator.penalty": "l2",
+        "estimator.random_state": "42",
+        "estimator.solver": "lbfgs",
+        "estimator.tol": "0.0001",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.8575578379499949,
+        "precision": 0.6769368830391863,
+        "recall": 0.8853677621283255,
+        "f1": 0.767248686218003,
+        "roc_auc": 0.950927654811483
+      }
+    },
+    {
+      "run_id": "95426cd8c7b04053a75f4879cd5e2ce8",
+      "run_name": "proxy_classification_random_forest",
+      "parameters": {
+        "algorithm": "random_forest",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.class_weight": "balanced_subsample",
+        "estimator.criterion": "gini",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "sqrt",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9751011515717398,
+        "precision": 0.9383043149129447,
+        "recall": 0.9698748043818466,
+        "f1": 0.9538283955367449,
+        "roc_auc": 0.9931926374000035
+      }
+    },
+    {
+      "run_id": "7369c2978fba4ae4b7829a4ea7d72a15",
+      "run_name": "proxy_classification_mlp_neural_network",
+      "parameters": {
+        "algorithm": "mlp_neural_network",
+        "task": "proxy_classification",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "300",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "accuracy": 0.9753086419753086,
+        "precision": 0.9509727626459143,
+        "recall": 0.9561815336463224,
+        "f1": 0.9535700351150995,
+        "roc_auc": 0.9952961056217613
+      }
+    },
+    {
+      "run_id": "9999dbd3876145ea9404a18383027370",
+      "run_name": "traffic_regression_ridge_regression",
+      "parameters": {
+        "algorithm": "ridge_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.alpha": "1.0",
+        "estimator.copy_X": "True",
+        "estimator.fit_intercept": "True",
+        "estimator.positive": "False",
+        "estimator.solver": "auto",
+        "estimator.tol": "0.0001"
+      },
+      "metrics": {
+        "mae": 843.9598689914445,
+        "r_squared": 0.7003087773420786
+      }
+    },
+    {
+      "run_id": "e67c5379447746cd86fb00d28edb1671",
+      "run_name": "traffic_regression_random_forest_regression",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.bootstrap": "True",
+        "estimator.ccp_alpha": "0.0",
+        "estimator.criterion": "squared_error",
+        "estimator.max_depth": "10",
+        "estimator.max_features": "1.0",
+        "estimator.min_impurity_decrease": "0.0",
+        "estimator.min_samples_leaf": "8",
+        "estimator.min_samples_split": "2",
+        "estimator.min_weight_fraction_leaf": "0.0",
+        "estimator.n_estimators": "80",
+        "estimator.n_jobs": "-1",
+        "estimator.oob_score": "False",
+        "estimator.random_state": "42",
+        "estimator.verbose": "0",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 258.7129363231403,
+        "r_squared": 0.9525931323297625
+      }
+    },
+    {
+      "run_id": "7fdadbe634044fb1af267f062867730f",
+      "run_name": "traffic_regression_mlp_demand_regression",
+      "parameters": {
+        "algorithm": "mlp_demand_regression",
+        "task": "traffic_regression",
+        "validation": "chronological 60/20/20; validation selection",
+        "estimator.activation": "relu",
+        "estimator.alpha": "0.0001",
+        "estimator.batch_size": "auto",
+        "estimator.beta_1": "0.9",
+        "estimator.beta_2": "0.999",
+        "estimator.early_stopping": "False",
+        "estimator.epsilon": "1e-08",
+        "estimator.hidden_layer_sizes": "(32, 16)",
+        "estimator.learning_rate": "constant",
+        "estimator.learning_rate_init": "0.001",
+        "estimator.loss": "squared_error",
+        "estimator.max_fun": "15000",
+        "estimator.max_iter": "120",
+        "estimator.momentum": "0.9",
+        "estimator.n_iter_no_change": "10",
+        "estimator.nesterovs_momentum": "True",
+        "estimator.power_t": "0.5",
+        "estimator.random_state": "42",
+        "estimator.shuffle": "True",
+        "estimator.solver": "adam",
+        "estimator.tol": "0.0001",
+        "estimator.validation_fraction": "0.1",
+        "estimator.verbose": "False",
+        "estimator.warm_start": "False"
+      },
+      "metrics": {
+        "mae": 264.55862730597875,
+        "r_squared": 0.9530032485858727
+      }
+    },
+    {
+      "run_id": "a6324d751b9245f0a5651d300abc3338",
+      "run_name": "registered_MetroTrafficProxyRiskClassifier",
+      "parameters": {
+        "algorithm": "random_forest",
+        "threshold": "0.5",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "accuracy": 0.971155841460884,
+        "precision": 0.9145009416195857,
+        "recall": 0.9794271883824123,
+        "f1": 0.9458511881573821,
+        "roc_auc": 0.9885622832857603
+      }
+    },
+    {
+      "run_id": "c21f894f30794eb1bf6a19f88d40e8a5",
+      "run_name": "registered_MetroTrafficVolumeRegressor",
+      "parameters": {
+        "algorithm": "random_forest_regression",
+        "split": "chronological 60/20/20"
+      },
+      "metrics": {
+        "mae": 297.68782304013786,
+        "r_squared": 0.9272264857432013
+      }
     }
   ],
   "registered_models": {
     "MetroTrafficProxyRiskClassifier": [
+      {
+        "version": 7,
+        "run_id": "a6324d751b9245f0a5651d300abc3338",
+        "status": "READY"
+      },
+      {
+        "version": 6,
+        "run_id": "eb0915364c044d10bd9d4f67a55a3159",
+        "status": "READY"
+      },
+      {
+        "version": 5,
+        "run_id": "bf3c0749b0d64fed9f9d45ecef4e8f6f",
+        "status": "READY"
+      },
+      {
+        "version": 4,
+        "run_id": "9e0c8ea0ae874e6fa30a3218803b6c20",
+        "status": "READY"
+      },
+      {
+        "version": 3,
+        "run_id": "b4647cbfa8aa4de48e25c2b72e3c7b8c",
+        "status": "READY"
+      },
       {
         "version": 2,
         "run_id": "b137de42f4324d8bbcb959b9ae2e2d08",
@@ -366,6 +1451,31 @@
       }
     ],
     "MetroTrafficVolumeRegressor": [
+      {
+        "version": 7,
+        "run_id": "c21f894f30794eb1bf6a19f88d40e8a5",
+        "status": "READY"
+      },
+      {
+        "version": 6,
+        "run_id": "b191a4ae8edc4950bc75b42db992c635",
+        "status": "READY"
+      },
+      {
+        "version": 5,
+        "run_id": "d0678d2b23e341349e95b79dcfe3d242",
+        "status": "READY"
+      },
+      {
+        "version": 4,
+        "run_id": "f26e56150fa44d9895036d7db96091aa",
+        "status": "READY"
+      },
+      {
+        "version": 3,
+        "run_id": "1ea7539e21b14847907cde5dbfb148ee",
+        "status": "READY"
+      },
       {
         "version": 2,
         "run_id": "24fab25947ac4896bdb7aca50f9c8610",

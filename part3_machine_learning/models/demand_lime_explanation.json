@@ -1,0 +1,53 @@
+{
+  "model": "mlp_demand_regression",
+  "method": "LIME tabular local surrogate",
+  "test_observation_date_time": "2018-04-17 15:00:00",
+  "local_feature_contributions": [
+    {
+      "condition": "hour_cos <= -0.71",
+      "contribution": 2070.862338173447
+    },
+    {
+      "condition": "hour_sin <= -0.71",
+      "contribution": 1147.1995331289265
+    },
+    {
+      "condition": "day_type=Weekday",
+      "contribution": 907.1489061548959
+    },
+    {
+      "condition": "snow_1h <= 0.00",
+      "contribution": 421.4810692179744
+    },
+    {
+      "condition": "rain_1h <= 0.00",
+      "contribution": 285.0016897252914
+    },
+    {
+      "condition": "holiday=Unknown",
+      "contribution": -163.60989130174661
+    },
+    {
+      "condition": "272.38 < temp <= 282.21",
+      "contribution": 157.58897777864547
+    },
+    {
+      "condition": "-0.22 < day_of_week_cos <= 0.62",
+      "contribution": -81.3254626046127
+    },
+    {
+      "condition": "weather_main=Clear",
+      "contribution": -51.56555993782212
+    },
+    {
+      "condition": "clouds_all <= 1.00",
+      "contribution": 20.2420879854865
+    },
+    {
+      "condition": "0.00 < day_of_week_sin <= 0.78",
+      "contribution": -1.7558102988120357
+    }
+  ],
+  "limitation": "One local approximation; not a causal explanation or global model summary.",
+  "predicted_traffic_vehicles_per_hour": 5729.99638708362
+}

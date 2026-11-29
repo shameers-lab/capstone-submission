@@ -3,80 +3,80 @@
     "antecedent": "time_band=Midday AND day_type=Weekday",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 8448,
-    "support": 0.17106273476248782,
-    "confidence": 0.9757339015151515,
-    "lift": 1.9507795831180237
+    "support": 0.1713532695540291,
+    "confidence": 0.9773910984848485,
+    "lift": 1.9316522378266507
   },
   {
     "antecedent": "time_band=Midday AND weather_group=Rain",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 1791,
-    "support": 0.036109324091559966,
-    "confidence": 0.9715242881072027,
-    "lift": 1.9423633254925639
+    "support": 0.03625459148733061,
+    "confidence": 0.9754327191513121,
+    "lift": 1.9277818242040965
   },
   {
     "antecedent": "time_band=Midday AND weather_group=Other",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 4516,
-    "support": 0.09037707265445037,
-    "confidence": 0.9643489813994686,
-    "lift": 1.9280177730767651
-  },
-  {
-    "antecedent": "time_band=AM peak AND day_type=Weekday",
-    "consequent": "high_or_severe_congestion",
-    "antecedent_count": 5883,
-    "support": 0.11770809554444145,
-    "confidence": 0.9641339452660207,
-    "lift": 1.9275878524825218
+    "support": 0.09060534999066139,
+    "confidence": 0.9667847652790079,
+    "lift": 1.9106905702772354
   },
   {
     "antecedent": "time_band=Midday AND weather_group=Clear",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 2903,
-    "support": 0.05800319588270696,
-    "confidence": 0.9627971064416121,
-    "lift": 1.9249151177537949
+    "support": 0.05818996824869778,
+    "confidence": 0.9658973475714778,
+    "lift": 1.9089367356011322
+  },
+  {
+    "antecedent": "time_band=AM peak AND day_type=Weekday",
+    "consequent": "high_or_severe_congestion",
+    "antecedent_count": 5883,
+    "support": 0.11787411542532218,
+    "confidence": 0.965493795682475,
+    "lift": 1.908139181878083
   },
   {
     "antecedent": "time_band=Midday",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 11786,
-    "support": 0.23346545748853426,
-    "confidence": 0.9545223146105549,
-    "lift": 1.9083713705974115
+    "support": 0.2343993193184884,
+    "confidence": 0.9583404038689971,
+    "lift": 1.8940016832595916
   },
   {
     "antecedent": "time_band=Midday AND weather_group=Fog_or_low_visibility",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 1654,
-    "support": 0.031606034822670014,
-    "confidence": 0.9207980652962515,
-    "lift": 1.8409466588843446
+    "support": 0.03183431215888102,
+    "confidence": 0.9274486094316807,
+    "lift": 1.8329491486623084
   },
   {
     "antecedent": "time_band=Midday AND day_type=Weekend",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 3338,
-    "support": 0.062402722726046446,
-    "confidence": 0.9008388256440982,
-    "lift": 1.801042257543447
+    "support": 0.0630460497644593,
+    "confidence": 0.9101258238466148,
+    "lift": 1.7987135211917327
   },
   {
     "antecedent": "time_band=Midday AND weather_group=Snow",
     "consequent": "high_or_severe_congestion",
     "antecedent_count": 743,
-    "support": 0.013883412538651503,
-    "confidence": 0.9004037685060565,
-    "lift": 1.8001724501286758
+    "support": 0.014028679934422148,
+    "confidence": 0.9098250336473755,
+    "lift": 1.7981190589929492
   },
   {
-    "antecedent": "time_band=PM peak AND weather_group=Other",
+    "antecedent": "time_band=PM peak AND weather_group=Clear",
     "consequent": "high_or_severe_congestion",
-    "antecedent_count": 3158,
-    "support": 0.05621848216323905,
-    "confidence": 0.8578214059531349,
-    "lift": 1.7150377598814917
+    "antecedent_count": 1910,
+    "support": 0.03457364019341316,
+    "confidence": 0.8722513089005236,
+    "lift": 1.7238607916491482
   }
 ]

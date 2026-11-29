@@ -1,25 +1,25 @@
 {
-  "model_version": "1.0",
+  "model_version": "7",
   "dataset": {
-    "path": "part2_python/data/processed/traffic_features.csv",
+    "path": "Metro_Interstate_Traffic_Volume.csv",
     "rows": 48187,
     "date_start": "2012-10-02 09:00:00",
     "date_end": "2018-09-30 23:00:00",
-    "columns": 27,
-    "provenance_note": "Processed Part 2 output; Part 3 training does not rerun raw-to-clean processing.",
+    "columns": 9,
+    "provenance_note": "Part 2 cleaning is reused without imputation; weather imputation is fitted on training observations.",
     "part3_impossible_weather_values_set_missing": {
-      "temp": 0,
-      "rain_1h": 0,
+      "temp": 10,
+      "rain_1h": 1,
       "snow_1h": 0,
       "clouds_all": 0
     }
   },
   "selected_models": {
-    "proxy_classifier": "mlp_neural_network",
+    "proxy_classifier": "random_forest",
     "traffic_regressor": "random_forest_regression",
     "mlflow_model_versions": {
-      "proxy_risk_classifier": 2,
-      "traffic_volume_regressor": 2
+      "proxy_risk_classifier": 7,
+      "traffic_volume_regressor": 7
     }
   },
   "predictor_features": [

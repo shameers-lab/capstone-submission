@@ -2,36 +2,36 @@
   "status": "ALERT / Requires investigation",
   "method": "Simulated chronological feature-distribution monitoring using population stability index (PSI).",
   "threshold": 0.2,
-  "reference_rows": 38549,
+  "reference_rows": 28910,
   "current_rows": 9638,
   "reference_date_range": [
     "2012-10-02 09:00:00",
-    "2017-11-01 19:00:00"
+    "2016-12-08 03:00:00"
   ],
   "current_date_range": [
     "2017-11-01 20:00:00",
     "2018-09-30 23:00:00"
   ],
   "feature_psi": {
-    "temp": 0.12327166812248767,
-    "rain_1h": 0.0018209101947716272,
-    "snow_1h": 1.0786837887705825e-10,
-    "clouds_all": 0.3966601177638499,
-    "hour": 0.0006696253486265805,
-    "weather_main": 0.041451171501144905
+    "temp": 0.10088364655267554,
+    "rain_1h": 0.0024778004094932887,
+    "snow_1h": 7.59768931849235e-11,
+    "clouds_all": 0.5495115412641348,
+    "hour": 0.0008016365102051491,
+    "weather_main": 0.05952657447078004
   },
   "concerning_features": {
-    "clouds_all": 0.3966601177638499
+    "clouds_all": 0.5495115412641348
   },
   "proxy_label_prevalence": {
-    "reference_period": 0.24747723676359956,
-    "current_period": 0.25523967628138616,
-    "ratio_current_to_reference": 1.031366276831358
+    "reference_period": 0.24482877896921482,
+    "current_period": 0.257211039634779,
+    "ratio_current_to_reference": 1.050575184493001
   },
   "thresholds_used_for_proxy_label": {
-    "q1": 1186.0,
-    "q2": 3377.0,
-    "q3": 4939.0
+    "q1": 1160.25,
+    "q2": 3330.0,
+    "q3": 4929.75
   },
   "interpretation": "This is a retrospective simulation, not production monitoring. A drift alert requests review; it does not establish model failure or a change in real accident risk."
 }

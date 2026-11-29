@@ -1,26 +1,51 @@
 {
   "dataset": {
-    "path": "part2_python/data/processed/traffic_features.csv",
+    "path": "Metro_Interstate_Traffic_Volume.csv",
     "rows": 48187,
     "date_start": "2012-10-02 09:00:00",
     "date_end": "2018-09-30 23:00:00",
-    "columns": 27,
-    "provenance_note": "Processed Part 2 output; Part 3 training does not rerun raw-to-clean processing.",
+    "columns": 9,
+    "provenance_note": "Part 2 cleaning is reused without imputation; weather imputation is fitted on training observations.",
     "part3_impossible_weather_values_set_missing": {
-      "temp": 0,
-      "rain_1h": 0,
+      "temp": 10,
+      "rain_1h": 1,
       "snow_1h": 0,
       "clouds_all": 0
     }
   },
   "split": {
     "method": "chronological",
-    "train_rows": 38549,
+    "train_rows": 28910,
+    "validation_rows": 9639,
     "test_rows": 9638,
     "train_start": "2012-10-02 09:00:00",
-    "train_end": "2017-11-01 19:00:00",
+    "train_end": "2016-12-08 03:00:00",
+    "validation_start": "2016-12-08 04:00:00",
+    "validation_end": "2017-11-01 19:00:00",
     "test_start": "2017-11-01 20:00:00",
     "test_end": "2018-09-30 23:00:00"
+  },
+  "training_weather_imputation": {
+    "temperature_month_medians": {
+      "1": 265.08,
+      "2": 265.35,
+      "3": 272.44,
+      "4": 277.51,
+      "5": 287.32,
+      "6": 292.195,
+      "7": 295.16,
+      "8": 293.98,
+      "9": 291.6,
+      "10": 282.55,
+      "11": 276.03499999999997,
+      "12": 269.09
+    },
+    "training_global_medians": {
+      "temp": 282.22,
+      "rain_1h": 0.0,
+      "snow_1h": 0.0,
+      "clouds_all": 64.0
+    }
   },
   "proxy_label": {
     "definition": "traffic_volume > training Q2 and (severe weather category or clouds_all >= 80)",
@@ -40,220 +65,309 @@
     ],
     "low_visibility_definition": "clouds_all >= 80 on the source 0-100 scale",
     "training_congestion_thresholds": {
-      "q1": 1186.0,
-      "q2": 3377.0,
-      "q3": 4939.0
+      "q1": 1160.25,
+      "q2": 3330.0,
+      "q3": 4929.75
     },
-    "train_positive_count": 9540,
-    "train_positive_rate": 0.24747723676359956,
-    "test_positive_count": 2460,
-    "test_positive_rate": 0.25523967628138616,
+    "train_positive_count": 7078,
+    "train_positive_rate": 0.24482877896921482,
+    "test_positive_count": 2479,
+    "test_positive_rate": 0.257211039634779,
     "train_class_counts": {
-      "0": 29009,
-      "1": 9540
+      "0": 21832,
+      "1": 7078
     }
   },
   "baselines": {
-    "majority_class_accuracy": 0.7447603237186138,
-    "median_training_traffic_mae": 1720.6253372068893
+    "majority_class_accuracy": 0.742788960365221,
+    "median_training_traffic_mae": 1721.0200249014317
   },
   "classification": {
     "logistic_regression": {
-      "accuracy": 0.855882963270388,
-      "precision": 0.6612466124661247,
-      "recall": 0.8926829268292683,
-      "f1": 0.7597301504929943,
-      "roc_auc": 0.9492143450969199
+      "accuracy": 0.8527702842913467,
+      "precision": 0.6581145584725537,
+      "recall": 0.8898749495764421,
+      "f1": 0.7566455153489967,
+      "roc_auc": 0.9473733855234647
     },
     "random_forest": {
-      "accuracy": 0.9706370616310438,
-      "precision": 0.9130929791271347,
-      "recall": 0.9780487804878049,
-      "f1": 0.9444553483807655,
-      "roc_auc": 0.9892065751947572
+      "accuracy": 0.971155841460884,
+      "precision": 0.9145009416195857,
+      "recall": 0.9794271883824123,
+      "f1": 0.9458511881573821,
+      "roc_auc": 0.9885622832857603
     },
     "mlp_neural_network": {
-      "accuracy": 0.9714671093587881,
-      "precision": 0.9357798165137615,
-      "recall": 0.9536585365853658,
-      "f1": 0.9446345882826656,
-      "roc_auc": 0.9911163741060649
+      "accuracy": 0.9695995019713634,
+      "precision": 0.9233152594887684,
+      "recall": 0.9616780960064543,
+      "f1": 0.9421063031021537,
+      "roc_auc": 0.9899417151847555
+    }
+  },
+  "classification_validation": {
+    "logistic_regression": {
+      "accuracy": 0.8575578379499949,
+      "precision": 0.6769368830391863,
+      "recall": 0.8853677621283255,
+      "f1": 0.767248686218003,
+      "roc_auc": 0.950927654811483
+    },
+    "random_forest": {
+      "accuracy": 0.9751011515717398,
+      "precision": 0.9383043149129447,
+      "recall": 0.9698748043818466,
+      "f1": 0.9538283955367449,
+      "roc_auc": 0.9931926374000035
+    },
+    "mlp_neural_network": {
+      "accuracy": 0.9753086419753086,
+      "precision": 0.9509727626459143,
+      "recall": 0.9561815336463224,
+      "f1": 0.9535700351150995,
+      "roc_auc": 0.9952961056217613
     }
   },
   "classification_ablation_without_weather_features": {
-    "accuracy": 0.7342809711558415,
-    "precision": 0.4880811895208874,
-    "recall": 0.8406504065040651,
-    "f1": 0.617589965656264,
-    "roc_auc": 0.8133755014758284
+    "accuracy": 0.7336584353600332,
+    "precision": 0.48946864528482525,
+    "recall": 0.8249294070189592,
+    "f1": 0.6143908667567973,
+    "roc_auc": 0.8119029573237094
   },
   "regression": {
     "ridge_regression": {
-      "mae": 845.0901051260839,
-      "r_squared": 0.6985718312234979
+      "mae": 843.0208917604896,
+      "r_squared": 0.6985837832403224
     },
     "random_forest_regression": {
-      "mae": 289.4704806844414,
-      "r_squared": 0.929454133541521
+      "mae": 297.68782304013786,
+      "r_squared": 0.9272264857432013
+    },
+    "mlp_demand_regression": {
+      "mae": 297.7970319775532,
+      "r_squared": 0.9297647700663256
+    }
+  },
+  "regression_validation": {
+    "ridge_regression": {
+      "mae": 843.9598689914445,
+      "r_squared": 0.7003087773420786
+    },
+    "random_forest_regression": {
+      "mae": 258.7129363231403,
+      "r_squared": 0.9525931323297625
+    },
+    "mlp_demand_regression": {
+      "mae": 264.55862730597875,
+      "r_squared": 0.9530032485858727
     }
   },
   "selected_models": {
-    "proxy_classifier": "mlp_neural_network",
+    "proxy_classifier": "random_forest",
     "traffic_regressor": "random_forest_regression",
     "mlflow_model_versions": {
-      "proxy_risk_classifier": 2,
-      "traffic_volume_regressor": 2
+      "proxy_risk_classifier": 7,
+      "traffic_volume_regressor": 7
     }
   },
   "group_error_analysis": {
     "day_type": {
       "Weekday": {
         "n": 6876,
-        "proxy_prevalence": 0.2881035485747528,
-        "proxy_precision": 0.9525208027410671,
-        "proxy_recall": 0.9823321554770318,
-        "proxy_f1": 0.967196819085487,
-        "proxy_mean_probability": 0.2956057743232778,
-        "traffic_mae": 280.33277935633146
+        "proxy_actual_positives": 1991,
+        "proxy_predicted_positives": 2059,
+        "proxy_true_positives": 1966,
+        "proxy_prevalence": 0.2895578824898197,
+        "proxy_precision": 0.9548324429334628,
+        "proxy_recall": 0.9874434957307886,
+        "proxy_f1": 0.9708641975308642,
+        "proxy_mean_probability": 0.3457590213586487,
+        "traffic_mae": 290.2998005149108
       },
       "Weekend": {
         "n": 2762,
-        "proxy_prevalence": 0.17342505430847213,
-        "proxy_precision": 0.8620689655172413,
-        "proxy_recall": 0.8350730688935282,
-        "proxy_f1": 0.848356309650053,
-        "proxy_mean_probability": 0.16634785466976773,
-        "traffic_mae": 312.21879144913515
+        "proxy_actual_positives": 488,
+        "proxy_predicted_positives": 596,
+        "proxy_true_positives": 462,
+        "proxy_prevalence": 0.17668356263577117,
+        "proxy_precision": 0.7751677852348994,
+        "proxy_recall": 0.9467213114754098,
+        "proxy_f1": 0.8523985239852399,
+        "proxy_mean_probability": 0.2537936959155179,
+        "traffic_mae": 316.08030779157207
       }
     },
     "time_band": {
       "AM peak": {
         "n": 1668,
-        "proxy_prevalence": 0.4352517985611511,
-        "proxy_precision": 0.9575342465753425,
-        "proxy_recall": 0.9628099173553719,
-        "proxy_f1": 0.9601648351648352,
-        "proxy_mean_probability": 0.42525173147235,
-        "traffic_mae": 417.322405122809
+        "proxy_actual_positives": 733,
+        "proxy_predicted_positives": 791,
+        "proxy_true_positives": 726,
+        "proxy_prevalence": 0.4394484412470024,
+        "proxy_precision": 0.9178255372945638,
+        "proxy_recall": 0.990450204638472,
+        "proxy_f1": 0.952755905511811,
+        "proxy_mean_probability": 0.48511765220377717,
+        "traffic_mae": 428.8606050707781
       },
       "Evening": {
         "n": 1574,
-        "proxy_prevalence": 0.01397712833545108,
-        "proxy_precision": 0.0,
+        "proxy_actual_positives": 26,
+        "proxy_predicted_positives": 0,
+        "proxy_true_positives": 0,
+        "proxy_prevalence": 0.016518424396442185,
+        "proxy_precision": null,
         "proxy_recall": 0.0,
         "proxy_f1": 0.0,
-        "proxy_mean_probability": 0.015252821675184524,
-        "traffic_mae": 284.63707586302996
+        "proxy_mean_probability": 0.10839291248513437,
+        "traffic_mae": 288.81171154070546
       },
       "Midday": {
         "n": 2383,
-        "proxy_prevalence": 0.4746118338229123,
-        "proxy_precision": 0.9401709401709402,
-        "proxy_recall": 0.9725906277630415,
-        "proxy_f1": 0.9561060408518036,
-        "proxy_mean_probability": 0.47755340170448574,
-        "traffic_mae": 320.66451164386234
+        "proxy_actual_positives": 1135,
+        "proxy_predicted_positives": 1210,
+        "proxy_true_positives": 1133,
+        "proxy_prevalence": 0.47629039026437264,
+        "proxy_precision": 0.9363636363636364,
+        "proxy_recall": 0.9982378854625551,
+        "proxy_f1": 0.9663113006396589,
+        "proxy_mean_probability": 0.5003242134276942,
+        "traffic_mae": 330.8224315710062
       },
       "Overnight": {
         "n": 2433,
+        "proxy_actual_positives": 0,
+        "proxy_predicted_positives": 0,
+        "proxy_true_positives": 0,
         "proxy_prevalence": 0.0,
-        "proxy_precision": 0.0,
-        "proxy_recall": 0.0,
-        "proxy_f1": 0.0,
-        "proxy_mean_probability": 0.006221312611966804,
-        "traffic_mae": 95.66112761551665
+        "proxy_precision": null,
+        "proxy_recall": null,
+        "proxy_f1": null,
+        "proxy_mean_probability": 0.09395778933493923,
+        "traffic_mae": 96.4136895805169
       },
       "PM peak": {
         "n": 1580,
-        "proxy_prevalence": 0.3677215189873418,
-        "proxy_precision": 0.9011532125205931,
-        "proxy_recall": 0.9414802065404475,
-        "proxy_f1": 0.9208754208754208,
-        "proxy_mean_probability": 0.38326837948445014,
-        "traffic_mae": 410.70690439716185
+        "proxy_actual_positives": 585,
+        "proxy_predicted_positives": 654,
+        "proxy_true_positives": 569,
+        "proxy_prevalence": 0.370253164556962,
+        "proxy_precision": 0.8700305810397554,
+        "proxy_recall": 0.9726495726495726,
+        "proxy_f1": 0.9184826472962067,
+        "proxy_mean_probability": 0.4289611574703324,
+        "traffic_mae": 428.0137683889969
       }
     },
     "weather_main": {
       "Clear": {
         "n": 2830,
+        "proxy_actual_positives": 0,
+        "proxy_predicted_positives": 0,
+        "proxy_true_positives": 0,
         "proxy_prevalence": 0.0,
-        "proxy_precision": 0.0,
-        "proxy_recall": 0.0,
-        "proxy_f1": 0.0,
-        "proxy_mean_probability": 3.7223047101128183e-06,
-        "traffic_mae": 256.5359125821658
+        "proxy_precision": null,
+        "proxy_recall": null,
+        "proxy_f1": null,
+        "proxy_mean_probability": 0.03827051679768168,
+        "traffic_mae": 266.21012780701136
       },
       "Clouds": {
         "n": 2483,
-        "proxy_prevalence": 0.17720499395892067,
-        "proxy_precision": 0.9793103448275862,
-        "proxy_recall": 0.9681818181818181,
-        "proxy_f1": 0.9737142857142858,
-        "proxy_mean_probability": 0.17819706580728095,
-        "traffic_mae": 256.7259759684213
+        "proxy_actual_positives": 445,
+        "proxy_predicted_positives": 449,
+        "proxy_true_positives": 433,
+        "proxy_prevalence": 0.1792186870720902,
+        "proxy_precision": 0.9643652561247216,
+        "proxy_recall": 0.9730337078651685,
+        "proxy_f1": 0.9686800894854586,
+        "proxy_mean_probability": 0.27292689404075976,
+        "traffic_mae": 266.24885182767906
       },
       "Drizzle": {
         "n": 339,
-        "proxy_prevalence": 0.5752212389380531,
-        "proxy_precision": 0.9743589743589743,
-        "proxy_recall": 0.9743589743589743,
-        "proxy_f1": 0.9743589743589743,
-        "proxy_mean_probability": 0.5796164976078197,
-        "traffic_mae": 208.73575331984696
+        "proxy_actual_positives": 196,
+        "proxy_predicted_positives": 198,
+        "proxy_true_positives": 192,
+        "proxy_prevalence": 0.5781710914454278,
+        "proxy_precision": 0.9696969696969697,
+        "proxy_recall": 0.9795918367346939,
+        "proxy_f1": 0.9746192893401016,
+        "proxy_mean_probability": 0.5779721654851036,
+        "traffic_mae": 213.35181936184503
       },
       "Fog": {
         "n": 219,
+        "proxy_actual_positives": 54,
+        "proxy_predicted_positives": 83,
+        "proxy_true_positives": 52,
         "proxy_prevalence": 0.2465753424657534,
-        "proxy_precision": 0.7,
-        "proxy_recall": 0.9074074074074074,
-        "proxy_f1": 0.7903225806451613,
-        "proxy_mean_probability": 0.3180701889247473,
-        "traffic_mae": 546.9335119093365
+        "proxy_precision": 0.6265060240963856,
+        "proxy_recall": 0.9629629629629629,
+        "proxy_f1": 0.7591240875912408,
+        "proxy_mean_probability": 0.41449851242312835,
+        "traffic_mae": 556.345334523791
       },
       "Haze": {
         "n": 367,
-        "proxy_prevalence": 0.5449591280653951,
-        "proxy_precision": 0.9387755102040817,
-        "proxy_recall": 0.92,
-        "proxy_f1": 0.9292929292929293,
-        "proxy_mean_probability": 0.523054333303427,
-        "traffic_mae": 373.5695059037253
+        "proxy_actual_positives": 201,
+        "proxy_predicted_positives": 218,
+        "proxy_true_positives": 199,
+        "proxy_prevalence": 0.547683923705722,
+        "proxy_precision": 0.9128440366972477,
+        "proxy_recall": 0.9900497512437811,
+        "proxy_f1": 0.9498806682577565,
+        "proxy_mean_probability": 0.5890744126472026,
+        "traffic_mae": 384.4275077215085
       },
       "Mist": {
         "n": 1338,
-        "proxy_prevalence": 0.4162929745889387,
-        "proxy_precision": 0.944043321299639,
-        "proxy_recall": 0.9389587073608617,
-        "proxy_f1": 0.9414941494149415,
-        "proxy_mean_probability": 0.41148049424862887,
-        "traffic_mae": 293.2579262979498
+        "proxy_actual_positives": 561,
+        "proxy_predicted_positives": 596,
+        "proxy_true_positives": 549,
+        "proxy_prevalence": 0.4192825112107623,
+        "proxy_precision": 0.9211409395973155,
+        "proxy_recall": 0.9786096256684492,
+        "proxy_f1": 0.9490060501296457,
+        "proxy_mean_probability": 0.474303124534526,
+        "traffic_mae": 300.83104797264207
       },
       "Rain": {
         "n": 1032,
-        "proxy_prevalence": 0.5251937984496124,
-        "proxy_precision": 0.9516129032258065,
-        "proxy_recall": 0.9797047970479705,
-        "proxy_f1": 0.9654545454545455,
-        "proxy_mean_probability": 0.5401356255055699,
-        "traffic_mae": 250.62303531827203
+        "proxy_actual_positives": 545,
+        "proxy_predicted_positives": 574,
+        "proxy_true_positives": 539,
+        "proxy_prevalence": 0.5281007751937985,
+        "proxy_precision": 0.9390243902439024,
+        "proxy_recall": 0.9889908256880734,
+        "proxy_f1": 0.9633601429848079,
+        "proxy_mean_probability": 0.5873480484499942,
+        "traffic_mae": 253.98113764417374
       },
       "Snow": {
         "n": 759,
-        "proxy_prevalence": 0.4440052700922266,
-        "proxy_precision": 0.8739495798319328,
-        "proxy_recall": 0.9258160237388724,
-        "proxy_f1": 0.899135446685879,
-        "proxy_mean_probability": 0.4522589072249583,
-        "traffic_mae": 492.794211737495
+        "proxy_actual_positives": 340,
+        "proxy_predicted_positives": 394,
+        "proxy_true_positives": 332,
+        "proxy_prevalence": 0.4479578392621871,
+        "proxy_precision": 0.8426395939086294,
+        "proxy_recall": 0.9764705882352941,
+        "proxy_f1": 0.9046321525885559,
+        "proxy_mean_probability": 0.5397447340138423,
+        "traffic_mae": 504.257282961838
       },
       "Thunderstorm": {
         "n": 269,
-        "proxy_prevalence": 0.4944237918215613,
-        "proxy_precision": 0.9219858156028369,
-        "proxy_recall": 0.9774436090225563,
-        "proxy_f1": 0.948905109489051,
-        "proxy_mean_probability": 0.5171633007087653,
-        "traffic_mae": 273.6359368340909
+        "proxy_actual_positives": 135,
+        "proxy_predicted_positives": 142,
+        "proxy_true_positives": 131,
+        "proxy_prevalence": 0.5018587360594795,
+        "proxy_precision": 0.9225352112676056,
+        "proxy_recall": 0.9703703703703703,
+        "proxy_f1": 0.9458483754512635,
+        "proxy_mean_probability": 0.5133657282956315,
+        "traffic_mae": 266.6035357200879
       }
     }
   }
