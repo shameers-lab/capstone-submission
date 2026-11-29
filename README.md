@@ -136,8 +136,9 @@ python -m uvicorn part3_machine_learning.deployment.app:app --host 127.0.0.1 --p
 ```
 
 The API documentation is then available at `http://127.0.0.1:8000/docs`.
-Part 3 training and report commands consume the checked-in
-`part2_python/data/processed/traffic_features.csv` by default.
+Part 3 training and monitoring reuse Part 2 cleaning on the raw CSV and fit
+weather imputation using training observations only. Recommendations and report
+summaries use the checked-in Part 2 processed features.
 
 ## Interpretation and limitations
 
@@ -151,8 +152,6 @@ Part 3 training and report commands consume the checked-in
 - Weather and congestion features overlap with the proxy-label definition,
   creating a residual validity and leakage risk. Part 3 documents this risk and
   includes a feature-ablation analysis.
-- The checked-in Part 2 CSVs are from a verified full-data pipeline run. The
-  committed `pipeline.log` is a synthetic smoke-run sample, not the log from
-  that full-data run.
+- The checked-in Part 2 CSVs are from a verified full-data pipeline run.
 For detailed definitions, methodology, outputs, and additional limitations,
 see the README in each part folder.
